@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprensión Auditiva B2 · La crisis de la vivienda en España</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --desk:#DCE3EB; --panel:#FFFFFF; --ink:#1C2B4A; --muted:#5D6B82; --line:#C9D2DE;
+  --field:#F6F8FB; --fill:#FFF3D1; --fill-edge:#E9B949; --accent:#1C2B4A; --accent-ink:#FFFFFF;
+  --danger:#B3261E; --ok:#1F7A4D;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --desk:#121926; --panel:#1B2435; --ink:#E6EBF3; --muted:#9AA7BC; --line:#334058;
+    --field:#232E43; --fill:#3A3220; --fill-edge:#C89B35; --accent:#E6EBF3; --accent-ink:#121926;
+    --danger:#F28B82; --ok:#6FCF97;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:15.5px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
+header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.kicker{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+h1{font-size:29px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:6px 0 0;max-width:65ch;font-size:15px}
+.badge{background:var(--panel);border:1px solid var(--line);padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* Columna izquierda fija con el video */
+.media-col{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-meta{margin-top:12px;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.video-meta a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.video-meta a:hover{border-bottom-color:var(--ink)}
+
+/* Datos del alumno */
+.student-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+input[type="text"],input[type="date"]{
+  font:inherit;font-size:15px;color:var(--ink);background:var(--field);
+  border:1px solid var(--line);border-radius:8px;padding:8px 11px;width:100%;
+}
+input:focus{outline:2px solid var(--ink);outline-offset:1px}
+
+/* Lista de preguntas */
+.q-list{display:flex;flex-direction:column;gap:16px}
+.q-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s ease}
+.q-card.is-ok{border-color:var(--ok)}
+.q-card.is-bad{border-color:var(--danger)}
+.q-title{font-weight:600;font-size:16px;margin:0 0 14px;line-height:1.45;display:flex;gap:10px}
+.q-num{color:var(--muted);font-weight:700;min-width:22px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:9px;
+  border:1px solid var(--line);background:var(--field);cursor:pointer;font-size:14.5px;
+  transition:background .12s ease,border-color .12s ease;
+}
+.opt:hover{border-color:var(--ink)}
+.opt input[type="radio"]{margin-top:3px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.opt-letter{font-weight:700;color:var(--muted);min-width:18px}
+.opt.chosen{background:color-mix(in srgb,var(--fill) 70%,var(--field));border-color:var(--fill-edge)}
+.opt.correct-opt{
+  background:color-mix(in srgb,var(--ok) 15%,var(--panel));
+  border-color:var(--ok);font-weight:600;
+}
+.opt.wrong-opt{
+  background:color-mix(in srgb,var(--danger) 14%,var(--panel));
+  border-color:var(--danger);
+}
+
+/* Justificación del solucionario */
+.rationale{
+  margin-top:12px;padding:10px 13px;border-radius:8px;font-size:13.5px;line-height:1.45;
+  display:none;background:var(--field);border-left:3px solid var(--muted);
+}
+.rationale.show{display:block}
+.rationale.ok{border-left-color:var(--ok)}
+.rationale.bad{border-left-color:var(--danger)}
+.rationale strong{display:block;margin-bottom:2px}
+.rationale.ok strong{color:var(--ok)}
+.rationale.bad strong{color:var(--danger)}
+
+/* Barra final de acciones */
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{appearance:none;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;font-size:15px;padding:12px 18px;border-radius:10px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.secondary:hover{background:var(--field)}
+.score-pill{margin-left:auto;font-weight:700;font-size:16px;padding:6px 14px;border-radius:99px;background:var(--field);border:1px solid var(--line)}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr}
+  .media-col{position:static}
+}
+@media (max-width:520px){
+  .student-grid{grid-template-columns:1fr}
+  .score-pill{width:100%;text-align:center;margin-left:0}
+}
+@media print{
+  body{background:#fff}
+  .media-col,.actions{display:none!important}
+  .wrap{display:block;padding:0}
+  .q-card{break-inside:avoid;border:1px solid #ccc;margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker">Comprensión Auditiva · Nivel B2</p>
+      <h1 id="title">La crisis de la vivienda en España</h1>
+      <p class="sub" id="instruction">Ve el reportaje de BBC News Mundo (duración: 6 min 27 s) y selecciona la única respuesta correcta (a, b o c) para cada pregunta. Las preguntas siguen el orden cronológico del video.</p>
+    </div>
+    <span class="badge" id="metaBadge">Duración: 6 min 27 s · 10 ítems</span>
+  </header>
+
+  <aside class="media-col">
+    <div class="card">
+      <div class="video-wrap">
+        <iframe
+          id="ytPlayer"
+          src="https://www.youtube.com/embed/wNJ0RT7enm4?rel=0"
+          title="Reportaje BBC News Mundo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-meta">
+        <span>Fuente: <strong>BBC News Mundo</strong></span>
+        <a id="ytLink" href="https://www.youtube.com/watch?v=wNJ0RT7enm4" target="_blank" rel="noopener">Abrir en YouTube ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="student-grid">
+        <label class="field">Nombre y apellidos
+          <input type="text" id="studentName" placeholder="Escribe tu nombre" autocomplete="name">
+        </label>
+        <label class="field">Fecha
+          <input type="date" id="studentDate">
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <main class="q-list" id="quizContainer">
+    <noscript>
+      <div class="card">
+        <p><strong>Aviso:</strong> Para usar la autocorrección interactiva, descarga este archivo y ábrelo directamente en tu navegador (Chrome, Edge, Firefox o Safari), en lugar de abrirlo dentro del visor previo de Google Drive o Classroom.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <div style="grid-column:1/-1">
+    <section class="card actions">
+      <button type="button" class="btn" id="checkBtn">Comprobar respuestas</button>
+      <button type="button" class="btn secondary" id="copyBtn">Copiar resultados</button>
+      <button type="button" class="btn secondary" id="resetBtn">Reiniciar actividad</button>
+      <span class="score-pill" id="scoreDisplay">Puntuación: — / 10</span>
+    </section>
+  </div>
+</div>
+
+<script>
+const ACTIVIDAD = {
+  id: "b2-crisis-vivienda-espana",
+  titulo: "La crisis de la vivienda en España",
+  instruccion: "Ve el reportaje de BBC News Mundo (duración: 6 min 27 s) y selecciona la única respuesta correcta (a, b o c) para cada pregunta. Las preguntas siguen el orden cronológico del video.",
+  badge: "Duración: 6 min 27 s · 10 ítems",
+  youtubeId: "wNJ0RT7enm4",
+  preguntas: [
+    {
+      enunciado: "Según los datos de la Fundación FOESSA citados al inicio del reportaje, ¿qué proporción de sus ingresos destinan al alquiler una quinta parte de los hogares españoles con menor renta?",
+      opciones: {
+        a: "Alrededor del 50% de su salario mensual.",
+        b: "Más del 70% de sus ingresos mensuales.",
+        c: "Casi una cuarta parte de su presupuesto familiar."
+      },
+      correcta: "b",
+      justificacion: "Según la Fundación FOESSA, una quinta parte de los hogares de menor renta dedica hoy más del 70% de sus ingresos al pago del alquiler (un 50% más que en 2007)."
+    },
+    {
+      enunciado: "¿Cuál de los siguientes factores explica la facilidad para obtener crédito y el ritmo récord de construcción durante el «boom del ladrillo» (1997-2007)?",
+      opciones: {
+        a: "La adopción del euro y unas tasas de interés muy bajas.",
+        b: "Las subvenciones públicas directas a las empresas constructoras.",
+        c: "La llegada masiva de fondos de inversión extranjeros tras la recesión."
+      },
+      correcta: "a",
+      justificacion: "Entre 1997 y 2007 se construyeron hasta 5 millones de viviendas gracias a los bajos tipos de interés tras adoptar el euro y la facilidad para obtener hipotecas."
+    },
+    {
+      enunciado: "¿Qué magnitud alcanzó el endeudamiento inmobiliario en España justo antes del estallido de la crisis financiera de 2008?",
+      opciones: {
+        a: "Representó el 40% del presupuesto anual del Estado.",
+        b: "Superó la totalidad del Producto Interior Bruto (PIB) del país.",
+        c: "Se duplicó respecto a la media de los países de la eurozona."
+      },
+      correcta: "b",
+      justificacion: "Antes de 2008, la suma del crédito a actividades inmobiliarias y el crédito para adquisición de vivienda superó el PIB español."
+    },
+    {
+      enunciado: "Según las estimaciones del Banco de España y CaixaBank, ¿qué obstáculos impiden actualmente construir suficientes viviendas para cubrir el déficit de 750.000 inmuebles?",
+      opciones: {
+        a: "La falta de mano de obra, los altos costes de materiales y las licencias complejas.",
+        b: "La prohibición legal de edificar en las periferias de las grandes ciudades.",
+        c: "La caída de la demanda debido al descenso demográfico en todo el país."
+      },
+      correcta: "a",
+      justificacion: "El Banco de España y CaixaBank estiman un déficit de 750.000 viviendas; escasean empresas y trabajadores, los materiales son caros y los trámites son complejos."
+    },
+    {
+      enunciado: "¿Por qué los casi cuatro millones de viviendas vacías que existen en España no resuelven de inmediato el problema de acceso en los grandes núcleos urbanos?",
+      opciones: {
+        a: "Porque están embargadas por bancos extranjeros y bloqueadas judicialmente.",
+        b: "Porque se ubican sobre todo en pueblos y ciudades pequeñas.",
+        c: "Porque la ley impide alquilarlas como residencia habitual permanente."
+      },
+      correcta: "b",
+      justificacion: "Aunque existen casi 4 millones de viviendas vacías en España, gran parte se concentra en zonas rurales y localidades pequeñas, lejos de donde crece la demanda."
+    },
+    {
+      enunciado: "¿Cómo se compara el parque de vivienda social en España con respecto al promedio de la Unión Europea?",
+      opciones: {
+        a: "Representa un 2%, frente al 7% de media europea.",
+        b: "Alcanza el 7%, igualando el promedio de los países comunitarios.",
+        c: "Supone un 12,8%, más del doble de la media de la Unión Europea."
+      },
+      correcta: "a",
+      justificacion: "El parque de vivienda social en España alcanza apenas el 2% del total, muy por debajo del promedio del 7% en la Unión Europea."
+    },
+    {
+      enunciado: "Al comparar la evolución de los precios del alquiler y los salarios durante la última década en España, ¿qué brecha pone de manifiesto el reportaje?",
+      opciones: {
+        a: "El alquiler subió un 50% mientras que los sueldos se mantuvieron congelados.",
+        b: "El alquiler subió más del 90% y el salario medio solo un 27,8%.",
+        c: "Ambos crecieron al mismo ritmo, pero la inflación redujo el poder adquisitivo."
+      },
+      correcta: "b",
+      justificacion: "En la última década el arriendo casi se duplicó (más de un 90%), mientras que los salarios medios crecieron solo un 27,8%."
+    },
+    {
+      enunciado: "¿Cuál fue el desenlace del caso de Maricarmen, la mujer de 87 años cuyo desalojo se convirtió en símbolo de las protestas?",
+      opciones: {
+        a: "El ayuntamiento le adjudicó de urgencia una vivienda social en el centro.",
+        b: "Tuvo que trasladarse a vivir con familiares ante la negativa de la empresa.",
+        c: "Su abogada logró un acuerdo con la empresa propietaria para que volviera a su casa."
+      },
+      correcta: "c",
+      justificacion: "Tras el desalojo de Maricarmen (87 años y 50% de discapacidad) y la presión ciudadana en las calles, su abogada negoció su regreso a la vivienda."
+    },
+    {
+      enunciado: "¿Qué impacto directo tiene el pago del alquiler sobre la tasa de pobreza de la población joven trabajadora en España?",
+      opciones: {
+        a: "La eleva del 25,9% antes de pagar el alquiler al 43% después de hacerlo.",
+        b: "Hace que casi el 98,7% de los jóvenes caiga por debajo del umbral de pobreza.",
+        c: "Obliga a más de la mitad de los jóvenes a abandonar sus estudios universitarios."
+      },
+      correcta: "a",
+      justificacion: "Dado que el alquiler medio (1.176 €) equivale al 98,7% del salario medio juvenil, el riesgo de pobreza salta del 25,9% al 43% tras pagar la renta."
+    },
+    {
+      enunciado: "¿Qué récord histórico ha alcanzado la emancipación juvenil en España como consecuencia de la dificultad para acceder a una vivienda?",
+      opciones: {
+        a: "Más del 70% de los menores de 35 años comparte piso con desconocidos.",
+        b: "La edad media para independizarse supera hoy los 30 años.",
+        c: "El número de jóvenes propietarios se ha reducido a apenas un 2%."
+      },
+      correcta: "b",
+      justificacion: "El sobreendeudamiento y los altos precios han llevado la edad media de emancipación juvenil a un récord histórico por encima de los 30 años."
+    }
+  ]
+};
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = "unidad_" + ACTIVIDAD.id;
+  let state = { student: "", date: new Date().toISOString().slice(0,10), answers: {}, checked: false };
+
+  function load(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+      if(saved) state = { ...state, ...saved };
+    } catch(e){}
+  }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  function render(){
+    $("studentName").value = state.student || "";
+    $("studentDate").value = state.date || new Date().toISOString().slice(0,10);
+
+    const container = $("quizContainer");
+    container.innerHTML = "";
+
+    ACTIVIDAD.preguntas.forEach((q, idx) => {
+      const card = document.createElement("article");
+      card.className = "q-card";
+      card.id = `qcard-${idx}`;
+
+      const title = document.createElement("p");
+      title.className = "q-title";
+      title.innerHTML = `<span class="q-num">${idx + 1}.</span><span>${q.enunciado}</span>`;
+      card.appendChild(title);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "opts";
+
+      Object.entries(q.opciones).forEach(([letter, text]) => {
+        const label = document.createElement("label");
+        label.className = "opt";
+        label.dataset.letter = letter;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q_${idx}`;
+        radio.value = letter;
+        if(state.answers[idx] === letter){
+          radio.checked = true;
+          label.classList.add("chosen");
+        }
+
+        radio.addEventListener("change", () => {
+          state.answers[idx] = letter;
+          state.checked = false;
+          optsDiv.querySelectorAll(".opt").forEach(o => o.classList.remove("chosen", "correct-opt", "wrong-opt"));
+          label.classList.add("chosen");
+          card.classList.remove("is-ok", "is-bad");
+          card.querySelector(".rationale").classList.remove("show");
+          $("scoreDisplay").textContent = `Puntuación: — / ${ACTIVIDAD.preguntas.length}`;
+          save();
+        });
+
+        label.appendChild(radio);
+        label.insertAdjacentHTML("beforeend", `<span class="opt-letter">${letter})</span><span>${text}</span>`);
+        optsDiv.appendChild(label);
+      });
+
+      const rat = document.createElement("div");
+      rat.className = "rationale";
+      card.appendChild(optsDiv);
+      card.appendChild(rat);
+      container.appendChild(card);
+    });
+
+    if(state.checked) evaluate();
+  }
+
+  function evaluate(){
+    let hits = 0;
+    ACTIVIDAD.preguntas.forEach((q, idx) => {
+      const card = $(`qcard-${idx}`);
+      const rat = card.querySelector(".rationale");
+      const chosen = state.answers[idx];
+      const isOk = chosen === q.correcta;
+
+      card.classList.remove("is-ok", "is-bad");
+      rat.classList.remove("ok", "bad", "show");
+
+      card.querySelectorAll(".opt").forEach(optEl => {
+        const l = optEl.dataset.letter;
+        optEl.classList.remove("chosen", "correct-opt", "wrong-opt");
+        if(l === q.correcta) optEl.classList.add("correct-opt");
+        else if(l === chosen && !isOk) optEl.classList.add("wrong-opt");
+      });
+
+      if(isOk){
+        hits++;
+        card.classList.add("is-ok");
+        rat.className = "rationale ok show";
+        rat.innerHTML = `<strong>✓ ¡Correcto!</strong>${q.justificacion}`;
+      } else {
+        card.classList.add("is-bad");
+        rat.className = "rationale bad show";
+        const msg = chosen ? `✗ Respuesta incorrecta (elegiste "${chosen}", la correcta es "${q.correcta}").` : `✗ Sin responder (la correcta es "${q.correcta}").`;
+        rat.innerHTML = `<strong>${msg}</strong>${q.justificacion}`;
+      }
+    });
+
+    state.checked = true;
+    $("scoreDisplay").textContent = `Puntuación: ${hits} / ${ACTIVIDAD.preguntas.length}`;
+    save();
+  }
+
+  $("checkBtn").addEventListener("click", evaluate);
+
+  $("copyBtn").addEventListener("click", async () => {
+    evaluate();
+    const name = $("studentName").value.trim() || "Estudiante";
+    const date = $("studentDate").value || "";
+    const detail = ACTIVIDAD.preguntas.map((q, i) => {
+      const a = state.answers[i] || "—";
+      const ok = a === q.correcta;
+      return `${i + 1}. ${a}) ${ok ? "✓" : `✗ (correcta: ${q.correcta})`}`;
+    }).join("\n");
+
+    const text = `${ACTIVIDAD.titulo} (Nivel B2)\nEstudiante: ${name} | Fecha: ${date}\n${$("scoreDisplay").textContent}\n\n${detail}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      const orig = $("copyBtn").textContent;
+      $("copyBtn").textContent = "¡Resultados copiados!";
+      setTimeout(() => $("copyBtn").textContent = orig, 1700);
+    } catch(e){
+      alert(text);
+    }
+  });
+
+  $("resetBtn").addEventListener("click", () => {
+    localStorage.removeItem(KEY);
+    state = { student: $("studentName").value, date: $("studentDate").value, answers: {}, checked: false };
+    $("scoreDisplay").textContent = `Puntuación: — / ${ACTIVIDAD.preguntas.length}`;
+    render();
+  });
+
+  $("studentName").addEventListener("input", e => { state.student = e.target.value; save(); });
+  $("studentDate").addEventListener("input", e => { state.date = e.target.value; save(); });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
