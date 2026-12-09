@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemáticas e IA — Eduardo Sáenz de Cabezón</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-hover: #172554;
+      --accent: #0d9488;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .nav-bar {
+      max-width: 920px;
+      margin: -1.4rem auto 2rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .step-btn {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 0.9rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .step-btn:last-child { border-right: none; }
+
+    .step-btn span.num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .step-btn:hover { background: #f8fafc; color: var(--primary); }
+
+    .step-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .step-btn.active span.num { background: var(--primary); color: #ffffff; }
+
+    main { max-width: 920px; margin: 0 auto; padding: 0 1rem; }
+
+    .page { display: none; animation: fadeIn 0.28s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    h3 { font-size: 1.12rem; color: #0f172a; margin: 1.4rem 0 0.6rem; }
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+    .question-block { margin-bottom: 1.5rem; }
+    .question-block label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #0f172a; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+    textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); background: #ffffff; }
+
+    .cv-header {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cv-avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+    }
+
+    .cv-meta h2 { margin-bottom: 0.25rem; font-size: 1.55rem; }
+    .cv-meta .role { font-weight: 600; color: var(--accent); font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .cv-meta .loc { font-size: 0.88rem; color: var(--text-muted); }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cv-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .cv-box h4 { color: var(--primary); font-size: 0.98rem; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.4rem; }
+    .cv-box ul { padding-left: 1.2rem; font-size: 0.92rem; }
+    .cv-box li { margin-bottom: 0.45rem; }
+
+    .highlight-callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.94rem;
+    }
+
+    .match-container {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .match-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .match-item:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.18);
+    }
+
+    .match-item.matched {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+      cursor: default;
+      font-weight: 500;
+    }
+
+    .match-item.wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .match-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .video-sticky-card {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .video-fallback-bar a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .video-fallback-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .time-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+
+    .time-btn:hover { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+    .tf-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fafafa;
+    }
+
+    .tf-statement { font-weight: 600; margin-bottom: 0.75rem; }
+    .tf-buttons { display: flex; gap: 0.6rem; }
+
+    .tf-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-btn:hover { border-color: var(--primary); }
+    .tf-btn.chosen-correct { background: var(--success-border); border-color: var(--success-border); color: #ffffff; }
+    .tf-btn.chosen-wrong { background: var(--error-border); border-color: var(--error-border); color: #ffffff; }
+
+    .tf-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.91rem;
+    }
+
+    .tf-feedback.show { display: block; }
+    .tf-feedback.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .tf-feedback.bad { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); }
+
+    .grammar-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .grammar-prompt { font-weight: 600; font-size: 0.94rem; margin-bottom: 0.45rem; color: #0f172a; }
+
+    .page-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #0f766e; }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+
+    .export-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .export-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 680px) {
+      .stepper { grid-template-columns: 1fr; }
+      .step-btn { flex-direction: row; justify-content: flex-start; padding: 0.7rem 1rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .match-container { grid-template-columns: 1fr; }
+      .card { padding: 1.35rem; }
+    }
+
+    @media print {
+      .nav-bar, .page-controls, .video-sticky-card, .export-box, .time-btn { display: none !important; }
+      .page { display: block !important; page-break-after: always; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Comprensión Auditiva y Expresión · Nivel B2/C1</div>
+    <h1>Matemáticas e Inteligencia Artificial</h1>
+    <p>Análisis crítico, léxico especializado y estructuras de certeza e incertidumbre a partir de Eduardo Sáenz de Cabezón</p>
+  </header>
+
+  <nav class="nav-bar" aria-label="Navegación de la actividad">
+    <div class="stepper">
+      <button type="button" class="step-btn active" data-step="0">
+        <span class="num">1</span> Inicio
+      </button>
+      <button type="button" class="step-btn" data-step="1">
+        <span class="num">2</span> Currículum
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="num">3</span> Léxico
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="num">4</span> Vídeo
+      </button>
+      <button type="button" class="step-btn" data-step="4">
+        <span class="num">5</span> Gramática
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PÁGINA 1: INTRODUCCIÓN -->
+    <section class="page active" id="page-0">
+      <div class="card">
+        <h2>1. Introducción y calentamiento</h2>
+        <p class="subtitle">Antes de escuchar al ponente, reflexiona sobre el papel actual de la inteligencia artificial en el pensamiento lógico y cotidiano.</p>
+
+        <div class="question-block">
+          <label for="intro-q1">1. ¿Qué tareas de tu día a día crees que una IA ya puede hacer mejor o más rápido que un humano, y cuáles siguen siendo exclusivamente humanas?</label>
+          <textarea id="intro-q1" data-save="intro-q1" placeholder="Escribe aquí tu reflexión..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="intro-q2">2. En tu opinión, ¿qué vale más en matemáticas: llegar a la respuesta correcta o comprender el camino para llegar a ella?</label>
+          <textarea id="intro-q2" data-save="intro-q2" placeholder="Escribe aquí tu opinión..."></textarea>
+        </div>
+
+        <div class="page-controls">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-goto="1">Siguiente: Currículum Vitae →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 2: CURRÍCULUM VITAE -->
+    <section class="page" id="page-1">
+      <div class="card">
+        <div class="cv-header">
+          <img
+            src="https://investigacion.unirioja.es/img/uploaded/89850E610430D858D371B3455C374A13.jpg"
+            alt="Retrato de Eduardo Sáenz de Cabezón Irigaray"
+            class="cv-avatar"
+            onerror="this.style.display='none'"
+          />
+          <div class="cv-meta">
+            <h2>Eduardo Sáenz de Cabezón Irigaray</h2>
+            <div class="role">Profesor Titular de Lenguajes y Sistemas Informáticos | Investigador y Divulgador Matemático</div>
+            <div class="loc">📍 Logroño, España (1972)</div>
+          </div>
+        </div>
+
+        <p style="margin-bottom: 1.25rem;">
+          Matemático investigador especializado en <strong>álgebra computacional</strong> y uno de los comunicadores científicos más influyentes del mundo hispanohablante. Combina la docencia universitaria y la investigación teórica con una intensa labor divulgativa en YouTube, televisión y teatro, acercando las matemáticas complejas al público general con humor y rigor.
+        </p>
+
+        <div class="highlight-callout">
+          <strong>Por qué su voz importa en este vídeo:</strong> Al trabajar en la intersección entre las matemáticas puras y la computación, no habla de la IA como un espectador externo, sino como un investigador que utiliza herramientas computacionales y comprende el impacto real de los asistentes de demostración (como <em>Lean</em>) en su propia área.
+        </div>
+
+        <div class="cv-grid">
+          <div class="cv-box">
+            <h4>🎓 Formación académica</h4>
+            <ul>
+              <li><strong>Doctor en Matemáticas</strong> (Sobresaliente <em>cum laude</em>) – Universidad de La Rioja (2008). Tesis centrada en álgebra computacional, con aplicaciones en redes y secuenciación de ADN.</li>
+              <li><strong>Licenciado en Matemáticas</strong> – Universidad de La Rioja.</li>
+              <li><strong>Licenciado en Teología</strong> – Universidad Pontificia Comillas.</li>
+            </ul>
+          </div>
+
+          <div class="cv-box">
+            <h4>🔬 Investigación y Docencia</h4>
+            <ul>
+              <li><strong>Profesor en la Universidad de La Rioja:</strong> Departamento de Matemáticas y Computación.</li>
+              <li><strong>Línea de investigación:</strong> Álgebra computacional y matemáticas discretas. Más de 25 publicaciones científicas internacionales y colaboraciones con la <em>London School of Economics</em>.</li>
+            </ul>
+          </div>
+
+          <div class="cv-box">
+            <h4>🎙️ Divulgación científica y Medios</h4>
+            <ul>
+              <li><strong>Creador de <em>Derivando</em> (YouTube):</strong> Fundado en 2015, supera el millón y medio de suscriptores.</li>
+              <li><strong>Presentador de televisión:</strong> Conductor de <em>Órbita Laika</em> (RTVE).</li>
+              <li><strong>Fundador de <em>Big Van Ciencia</em>:</strong> Grupo de monólogos científicos y teatro sobre ciencia en España y Latinoamérica.</li>
+            </ul>
+          </div>
+
+          <div class="cv-box">
+            <h4>📚 Libros destacados</h4>
+            <ul>
+              <li><em>Inteligencia matemática</em> (2015) – Traducido a varios idiomas (incluido el italiano) y con más de 20 ediciones.</li>
+              <li><em>El árbol de Emmy</em> (2019) – Biografía divulgativa sobre Emmy Noether.</li>
+              <li><em>Apocalipsis matemático</em> (2020) – Cómo los algoritmos y las matemáticas gobiernan el mundo moderno.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label for="cv-q1">Luego de leer el CV de Eduardo, responde: ¿Qué te llama más la atención de su trayectoria?</label>
+          <textarea id="cv-q1" data-save="cv-q1" placeholder="Comenta qué aspectos de su perfil profesional o personal te resultan más interesantes..."></textarea>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="0">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="2">Siguiente: Léxico →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: LÉXICO (CON REPRODUCTOR PROPIO) -->
+    <section class="page" id="page-2">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Vídeo de apoyo para el léxico</strong>
+          <span style="font-size:0.82rem; color:#94a3b8;">Al acertar cada pareja, pulsa su botón de tiempo para escucharla en contexto</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-lexico"
+            src="https://www.youtube-nocookie.com/embed/e0MuorbiZ5s?rel=0"
+            title="Eduardo Sáenz de Cabezón - Léxico en contexto"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-lexico-label">Reproduciendo desde el inicio</span>
+          <a id="yt-lexico-link" href="https://www.youtube.com/watch?v=e0MuorbiZ5s" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo desde tu PC)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Léxico del vídeo</h2>
+        <p class="subtitle">Haz clic en una <strong>expresión</strong> de la columna izquierda y después en su <strong>significado</strong> correspondiente en la columna derecha para emparejarlos.</p>
+
+        <div class="match-container" id="lexico-board">
+          <div class="match-col" id="lexico-left"></div>
+          <div class="match-col" id="lexico-right"></div>
+        </div>
+
+        <div class="match-status">
+          <span id="lexico-counter">Parejas completadas: 0 / 7</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-lexico">Mezclar de nuevo</button>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="1">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="3">Siguiente: Comprensión Auditiva →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 4: COMPRENSIÓN AUDITIVA -->
+    <section class="page" id="page-3">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Vídeo de referencia: Eduardo Sáenz de Cabezón</strong>
+          <span style="font-size:0.82rem; color:#94a3b8;">Pulsa cualquier botón azul de tiempo en los ejercicios para saltar al fragmento</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-video"
+            src="https://www.youtube-nocookie.com/embed/e0MuorbiZ5s?rel=0"
+            title="Eduardo Sáenz de Cabezón - Comprensión Auditiva"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-main-label">Reproduciendo desde el inicio</span>
+          <a id="yt-main-link" href="https://www.youtube.com/watch?v=e0MuorbiZ5s" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo desde tu PC)
+          </a>
+        </div>
+      </div>
+
+      <!-- BLOQUE A -->
+      <div class="card">
+        <h2>Bloque A: La cronología del impacto <button type="button" class="time-btn" data-seek="164" data-label="02:44" data-target="main">▶ 02:44 – 06:11</button></h2>
+        <p class="subtitle">Escucha el fragmento y une cada fecha clave con el acontecimiento correspondiente haciendo clic en ambos elementos.</p>
+
+        <div class="match-container" id="dates-board">
+          <div class="match-col" id="dates-left"></div>
+          <div class="match-col" id="dates-right"></div>
+        </div>
+        <div class="match-status">
+          <span id="dates-counter">Fechas emparejadas: 0 / 3</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-dates">Reiniciar fechas</button>
+        </div>
+
+        <div class="question-block" style="margin-top: 1.5rem;">
+          <label for="bloque-a-q">¿Cuál es el principal problema práctico que denuncia Eduardo respecto a los anuncios de las empresas de IA?</label>
+          <textarea id="bloque-a-q" data-save="bloque-a-q" placeholder="Explica el problema que señala en este bloque..."></textarea>
+        </div>
+      </div>
+
+      <!-- BLOQUE B -->
+      <div class="card">
+        <h2>Bloque B: Los Problemas del Milenio y la «comprensión humana» <button type="button" class="time-btn" data-seek="378" data-label="06:18" data-target="main">▶ 06:18 – 10:22</button></h2>
+        <p style="margin-bottom: 1rem;">
+          El vídeo menciona dos hitos enormes: las ecuaciones de Navier-Stokes <button type="button" class="time-btn" data-seek="390" data-label="06:30" data-target="main">▶ 06:30</button> y la Hipótesis de Riemann <button type="button" class="time-btn" data-seek="509" data-label="08:29" data-target="main">▶ 08:29</button> (demostrada en <em>Lean</em> con 175.000 ficheros <button type="button" class="time-btn" data-seek="518" data-label="08:38" data-target="main">▶ 08:38</button>).
+        </p>
+
+        <div class="question-block">
+          <label for="bloque-b-q">¿Por qué la demostración de la Hipótesis de Riemann dejó a muchos matemáticos con una sensación de insatisfacción o «fría»?</label>
+          <textarea id="bloque-b-q" data-save="bloque-b-q" placeholder="Escribe tu respuesta aquí..."></textarea>
+        </div>
+      </div>
+
+      <!-- BLOQUE C -->
+      <div class="card">
+        <h2>Bloque C: El día a día del investigador y el futuro <button type="button" class="time-btn" data-seek="710" data-label="11:50" data-target="main">▶ 11:50 – 16:37</button></h2>
+        <p class="subtitle">Marca si estas afirmaciones sobre la experiencia personal del autor son Verdaderas (V) o Falsas (F). Recibirás la explicación al instante.</p>
+
+        <div id="tf-container"></div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="2">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="4">Siguiente: Gramática y Entrega →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 5: GRAMÁTICA Y DESCARGA -->
+    <section class="page" id="page-4">
+      <div class="card">
+        <h2>5. Gramática: Certeza e incertidumbre</h2>
+        <p class="subtitle">En el vídeo, Eduardo oscila constantemente entre la certeza de los hechos (indicativo) y la incertidumbre o condición del futuro (subjuntivo). Completa estas estructuras inspiradas en el discurso del vídeo.</p>
+
+        <div id="grammar-list"></div>
+
+        <div class="export-box">
+          <h3 style="margin-top:0; color:var(--primary);">📋 Finalizar y guardar tus respuestas</h3>
+          <p style="font-size:0.92rem; color:var(--text);">
+            Tus respuestas se guardan automáticamente en este navegador. Puedes copiar un resumen ordenado para enviarlo a tu profesor o imprimir/guardar la actividad completa en PDF.
+          </p>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-all">📋 Copiar todas mis respuestas</button>
+            <button type="button" class="btn btn-accent" id="btn-print-all">🖨️ Imprimir / Guardar en PDF</button>
+            <button type="button" class="btn btn-secondary" id="btn-clear-all">🗑️ Borrar respuestas</button>
+          </div>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="3">← Anterior</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_PREFIX = 'mat_ia_eduardo_';
+      const STATE_KEY = STORAGE_PREFIX + 'progress_state';
+      const memoryStorage = {};
+
+      function safeGetItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        }
+      }
+
+      function safeSetItem(key, val) {
+        memoryStorage[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function safeRemoveItem(key) {
+        delete memoryStorage[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {}
+      }
+
+      function loadProgressState() {
+        try {
+          const raw = safeGetItem(STATE_KEY);
+          return raw ? JSON.parse(raw) : { step: 0, lexicoMatched: [], datesMatched: [], tfChoices: {} };
+        } catch (e) {
+          return { step: 0, lexicoMatched: [], datesMatched: [], tfChoices: {} };
+        }
+      }
+
+      function saveProgressState(state) {
+        safeSetItem(STATE_KEY, JSON.stringify(state));
+      }
+
+      let progressState = loadProgressState();
+      let currentStep = Number(progressState.step) || 0;
+
+      function goToStep(stepIndex, smooth = true) {
+        const idxNum = Number(stepIndex);
+        currentStep = idxNum;
+        progressState.step = idxNum;
+        saveProgressState(progressState);
+
+        document.querySelectorAll('.page').forEach((page, idx) => {
+          page.classList.toggle('active', idx === idxNum);
+        });
+        document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === idxNum);
+        });
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      }
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(btn.dataset.step));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(btn.dataset.goto));
+      });
+
+      /* Control independiente para los reproductores de la pestaña 3 ('lexico') y la pestaña 4 ('main') */
+      function formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function seekVideo(seconds, customLabel, target = 'main') {
+        const sec = Number(seconds);
+        const label = customLabel || formatSeconds(sec);
+
+        if (target === 'lexico') {
+          const iframe = document.getElementById('yt-iframe-lexico');
+          const directLink = document.getElementById('yt-lexico-link');
+          const labelEl = document.getElementById('video-lexico-label');
+
+          if (iframe) {
+            iframe.src = `https://www.youtube-nocookie.com/embed/e0MuorbiZ5s?start=${sec}&autoplay=1&rel=0`;
+          }
+          if (directLink) {
+            directLink.href = `https://www.youtube.com/watch?v=e0MuorbiZ5s&t=${sec}s`;
+          }
+          if (labelEl) {
+            labelEl.textContent = `Fragmento seleccionado: ${label}`;
+          }
+          iframe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          if (currentStep !== 3) {
+            goToStep(3);
+          }
+          const iframe = document.getElementById('yt-iframe-video');
+          const directLink = document.getElementById('yt-main-link');
+          const labelEl = document.getElementById('video-main-label');
+
+          if (iframe) {
+            iframe.src = `https://www.youtube-nocookie.com/embed/e0MuorbiZ5s?start=${sec}&autoplay=1&rel=0`;
+          }
+          if (directLink) {
+            directLink.href = `https://www.youtube.com/watch?v=e0MuorbiZ5s&t=${sec}s`;
+          }
+          if (labelEl) {
+            labelEl.textContent = `Fragmento seleccionado: ${label}`;
+          }
+          iframe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      document.querySelectorAll('[data-seek]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          seekVideo(btn.dataset.seek, btn.dataset.label, btn.dataset.target || 'main');
+        });
+      });
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function createMatchGame({ pairs, leftContainerId, rightContainerId, counterId, counterLabel, stateField, videoTarget }) {
+        const leftEl = document.getElementById(leftContainerId);
+        const rightEl = document.getElementById(rightContainerId);
+        const counterEl = document.getElementById(counterId);
+
+        leftEl.innerHTML = '';
+        rightEl.innerHTML = '';
+
+        let selectedLeft = null;
+        let selectedRight = null;
+        const savedIds = new Set(progressState[stateField] || []);
+        let matchedCount = savedIds.size;
+
+        const shuffledLeft = shuffleArray(pairs);
+        let shuffledRight = shuffleArray(pairs);
+
+        if (pairs.length > 1) {
+          let attempts = 0;
+          while (shuffledRight.some((item, idx) => item.id === shuffledLeft[idx].id) && attempts < 15) {
+            shuffledRight = shuffleArray(pairs);
+            attempts++;
+          }
+        }
+
+        function updateCounter() {
+          counterEl.textContent = `${counterLabel}: ${matchedCount} / ${pairs.length}`;
+        }
+
+        function appendTimeBadge(btn, pairData) {
+          if (pairData && pairData.timeSec !== undefined) {
+            const badge = document.createElement('button');
+            badge.type = 'button';
+            badge.className = 'time-btn';
+            badge.textContent = `▶ ${pairData.timeLabel}`;
+            badge.addEventListener('click', (e) => {
+              e.stopPropagation();
+              seekVideo(pairData.timeSec, pairData.timeLabel, videoTarget || 'main');
+            });
+            btn.appendChild(badge);
+          }
+        }
+
+        function checkPair() {
+          if (!selectedLeft || !selectedRight) return;
+
+          const leftId = selectedLeft.dataset.id;
+          const rightId = selectedRight.dataset.id;
+
+          if (leftId === rightId) {
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft.classList.add('matched');
+            selectedRight.classList.add('matched');
+            selectedLeft.disabled = true;
+            selectedRight.disabled = true;
+
+            const pairData = pairs.find(p => p.id === leftId);
+            appendTimeBadge(selectedRight, pairData);
+
+            savedIds.add(leftId);
+            progressState[stateField] = Array.from(savedIds);
+            saveProgressState(progressState);
+
+            matchedCount = savedIds.size;
+            updateCounter();
+            selectedLeft = null;
+            selectedRight = null;
+          } else {
+            const lBtn = selectedLeft;
+            const rBtn = selectedRight;
+            lBtn.classList.add('wrong');
+            rBtn.classList.add('wrong');
+            selectedLeft = null;
+            selectedRight = null;
+
+            setTimeout(() => {
+              lBtn.classList.remove('selected', 'wrong');
+              rBtn.classList.remove('selected', 'wrong');
+            }, 500);
+          }
+        }
+
+        shuffledLeft.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.textContent = item.left;
+
+          if (savedIds.has(item.id)) {
+            btn.classList.add('matched');
+            btn.disabled = true;
+          }
+
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            if (selectedLeft) selectedLeft.classList.remove('selected');
+            selectedLeft = btn;
+            btn.classList.add('selected');
+            checkPair();
+          });
+          leftEl.appendChild(btn);
+        });
+
+        shuffledRight.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<span>${item.right}</span>`;
+
+          if (savedIds.has(item.id)) {
+            btn.classList.add('matched');
+            btn.disabled = true;
+            appendTimeBadge(btn, item);
+          }
+
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            if (selectedRight) selectedRight.classList.remove('selected');
+            selectedRight = btn;
+            btn.classList.add('selected');
+            checkPair();
+          });
+          rightEl.appendChild(btn);
+        });
+
+        updateCounter();
+      }
+
+      const lexicoPairs = [
+        { id: '1', left: '1. La doble cara (de algo)', right: 'Los aspectos positivos y negativos simultáneos de un fenómeno.', timeSec: 117, timeLabel: '01:57' },
+        { id: '2', left: '2. Por fuerza bruta', right: 'Resolver algo mediante cálculo masivo y velocidad, sin elegancia teórica.', timeSec: 204, timeLabel: '03:24' },
+        { id: '3', left: '3. Desentrañar (una conjetura)', right: 'Descubrir o resolver algo muy complejo y oculto.', timeSec: 238, timeLabel: '03:58' },
+        { id: '4', left: '4. Revisión por pares', right: 'Evaluación científica realizada por otros expertos antes de publicar.', timeSec: 346, timeLabel: '05:46' },
+        { id: '5', left: '5. Cuello de botella', right: 'Punto donde el flujo de trabajo se ralentiza o se colapsa por exceso de demanda.', timeSec: 352, timeLabel: '05:52' },
+        { id: '6', left: '6. Dar algo por hecho / Acometer', right: 'Emprender o enfrentarse a un problema difícil.', timeSec: 259, timeLabel: '04:19' },
+        { id: '7', left: '7. Tener las de ganar', right: 'Tener todas las ventajas o probabilidades a favor para triunfar.', timeSec: 211, timeLabel: '03:31' }
+      ];
+
+      const datesPairs = [
+        { id: 'd1', left: 'Primera mitad de 2026', right: 'Resolución de conjeturas mediante contraejemplos.' },
+        { id: 'd2', left: '19 de julio de 2026', right: 'Se resuelve la conjetura del jacobiano (mientras se jugaba la final del Mundial).' },
+        { id: 'd3', left: '6 de octubre de 2026', right: 'OpenAI publica 722 artículos matemáticos de golpe.' }
+      ];
+
+      function initLexico(reset = false) {
+        if (reset) {
+          progressState.lexicoMatched = [];
+          saveProgressState(progressState);
+        }
+        createMatchGame({
+          pairs: lexicoPairs,
+          leftContainerId: 'lexico-left',
+          rightContainerId: 'lexico-right',
+          counterId: 'lexico-counter',
+          counterLabel: 'Parejas completadas',
+          stateField: 'lexicoMatched',
+          videoTarget: 'lexico'
+        });
+      }
+
+      function initDates(reset = false) {
+        if (reset) {
+          progressState.datesMatched = [];
+          saveProgressState(progressState);
+        }
+        createMatchGame({
+          pairs: datesPairs,
+          leftContainerId: 'dates-left',
+          rightContainerId: 'dates-right',
+          counterId: 'dates-counter',
+          counterLabel: 'Fechas emparejadas',
+          stateField: 'datesMatched',
+          videoTarget: 'main'
+        });
+      }
+
+      document.getElementById('btn-reset-lexico').addEventListener('click', () => initLexico(true));
+      document.getElementById('btn-reset-dates').addEventListener('click', () => initDates(true));
+
+      const tfQuestions = [
+        {
+          statement: '1. Eduardo afirma que ya no necesita experiencia previa para avanzar rápido con la IA.',
+          answer: false,
+          timeSec: 772,
+          timeLabel: '12:52',
+          explanation: '<strong>Falso:</strong> Dice exactamente lo contrario; sin cultura matemática previa recorrería caminos equivocados muy rápido.'
+        },
+        {
+          statement: '2. Un antiguo profesor suyo entró llorando a su despacho porque sentía que su mundo había terminado.',
+          answer: true,
+          timeSec: 848,
+          timeLabel: '14:08',
+          explanation: '<strong>Verdadero:</strong> Relata esa escena personal en su despacho ante el impacto de los nuevos sistemas de demostración.'
+        },
+        {
+          statement: '3. Las revistas científicas están publicando artículos más rápido que nunca gracias a la IA.',
+          answer: false,
+          timeSec: 955,
+          timeLabel: '15:55',
+          explanation: '<strong>Falso:</strong> Las revistas están saturadas por el exceso de envíos generados y hay retrasos notables en la revisión.'
+        }
+      ];
+
+      function renderTF() {
+        const container = document.getElementById('tf-container');
+        container.innerHTML = '';
+
+        tfQuestions.forEach((q, idx) => {
+          const card = document.createElement('div');
+          card.className = 'tf-item';
+
+          const stmt = document.createElement('div');
+          stmt.className = 'tf-statement';
+          stmt.textContent = q.statement;
+
+          const btnRow = document.createElement('div');
+          btnRow.className = 'tf-buttons';
+
+          const btnV = document.createElement('button');
+          btnV.type = 'button';
+          btnV.className = 'tf-btn';
+          btnV.textContent = 'Verdadero (V)';
+
+          const btnF = document.createElement('button');
+          btnF.type = 'button';
+          btnF.className = 'tf-btn';
+          btnF.textContent = 'Falso (F)';
+
+          const feedback = document.createElement('div');
+          feedback.className = 'tf-feedback';
+          feedback.innerHTML = `${q.explanation} `;
+
+          const timeBtn = document.createElement('button');
+          timeBtn.type = 'button';
+          timeBtn.className = 'time-btn';
+          timeBtn.style.marginLeft = '6px';
+          timeBtn.textContent = `▶ ${q.timeLabel}`;
+          timeBtn.addEventListener('click', () => seekVideo(q.timeSec, q.timeLabel, 'main'));
+          feedback.appendChild(timeBtn);
+
+          function applyChoice(userSaysTrue, persist = true) {
+            const isCorrect = userSaysTrue === q.answer;
+            btnV.className = 'tf-btn';
+            btnF.className = 'tf-btn';
+
+            if (userSaysTrue) {
+              btnV.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+            } else {
+              btnF.classList.add(isCorrect ? 'chosen-correct' : 'chosen-wrong');
+            }
+
+            feedback.className = `tf-feedback show ${isCorrect ? 'ok' : 'bad'}`;
+
+            if (persist) {
+              if (!progressState.tfChoices) progressState.tfChoices = {};
+              progressState.tfChoices[idx] = userSaysTrue;
+              saveProgressState(progressState);
+            }
+          }
+
+          if (progressState.tfChoices && progressState.tfChoices[idx] !== undefined) {
+            applyChoice(progressState.tfChoices[idx], false);
+          }
+
+          btnV.addEventListener('click', () => applyChoice(true, true));
+          btnF.addEventListener('click', () => applyChoice(false, true));
+
+          btnRow.appendChild(btnV);
+          btnRow.appendChild(btnF);
+          card.appendChild(stmt);
+          card.appendChild(btnRow);
+          card.appendChild(feedback);
+          container.appendChild(card);
+        });
+      }
+
+      const grammarPrompts = [
+        '1. Me parece fascinante que...',
+        '2. Es evidente que la IA...',
+        '3. No creo que la inteligencia artificial...',
+        '4. Está claro que los congresos matemáticos ________________, a menos que...',
+        '5. Me preocupa seriamente que las empresas tecnológicas...',
+        '6. Está demostrado que los modelos actuales...',
+        '7. Seguiremos haciendo matemáticas con sentido, siempre y cuando...',
+        '8. Dudo mucho que los matemáticos...',
+        '9. Me frustra un poco que una demostración...',
+        '10. Resulta indudable que la comunidad matemática...',
+        '11. El uso de la IA será un factor multiplicador positivo, con tal de que...',
+        '12. No me parece que resolver un problema por fuerza bruta...',
+        '13. Es comprensible que algunos investigadores...',
+        '14. Las desigualdades entre centros de investigación aumentarán, a no ser que...',
+        '15. Lo que está claro es que el proceso de publicación...',
+        '16. Quizás en los próximos años no...',
+        '17. Resulta paradójico que, cuanto más avanzan los algoritmos, más...'
+      ];
+
+      function renderGrammar() {
+        const container = document.getElementById('grammar-list');
+        container.innerHTML = '';
+
+        grammarPrompts.forEach((promptText, idx) => {
+          const key = `gram-${idx + 1}`;
+          const item = document.createElement('div');
+          item.className = 'grammar-item';
+          item.innerHTML = `
+            <div class="grammar-prompt">${promptText}</div>
+            <input type="text" data-save="${key}" placeholder="Completa la oración..." />
+          `;
+          container.appendChild(item);
+        });
+      }
+
+      function bindAutoSave() {
+        document.querySelectorAll('[data-save]').forEach(el => {
+          const key = STORAGE_PREFIX + el.dataset.save;
+          const saved = safeGetItem(key);
+          if (saved !== null) el.value = saved;
+
+          el.addEventListener('input', () => {
+            safeSetItem(key, el.value);
+          });
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      }
+
+      document.getElementById('btn-copy-all').addEventListener('click', () => {
+        const lines = [
+          '=== RESPUESTAS: MATEMÁTICAS E IA (EDUARDO SÁENZ DE CABEZÓN) ===\n',
+          '--- 1. INTRODUCCIÓN ---',
+          'P1: ' + (document.getElementById('intro-q1').value.trim() || '(Sin responder)'),
+          'P2: ' + (document.getElementById('intro-q2').value.trim() || '(Sin responder)'),
+          '\n--- 2. CURRÍCULUM VITAE ---',
+          'Reflexión CV: ' + (document.getElementById('cv-q1').value.trim() || '(Sin responder)'),
+          '\n--- 4. COMPRENSIÓN AUDITIVA ---',
+          'Bloque A (Problema anuncios IA): ' + (document.getElementById('bloque-a-q').value.trim() || '(Sin responder)'),
+          'Bloque B (Insatisfacción Hipótesis de Riemann): ' + (document.getElementById('bloque-b-q').value.trim() || '(Sin responder)'),
+          '\n--- 5. GRAMÁTICA ---'
+        ];
+
+        grammarPrompts.forEach((prompt, idx) => {
+          const val = document.querySelector(`[data-save="gram-${idx + 1}"]`).value.trim();
+          lines.push(`${prompt} -> ${val || '(Sin responder)'}`);
+        });
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).then(() => {
+            showToast('✓ Todas tus respuestas se han copiado al portapapeles');
+          }).catch(() => {
+            showToast('Usa el botón Imprimir / Guardar en PDF');
+          });
+        } else {
+          showToast('Usa el botón Imprimir / Guardar en PDF');
+        }
+      });
+
+      document.getElementById('btn-print-all').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-clear-all').addEventListener('click', () => {
+        if (!confirm('¿Seguro que quieres borrar todas tus respuestas y reiniciar el progreso?')) return;
+        document.querySelectorAll('[data-save]').forEach(el => {
+          safeRemoveItem(STORAGE_PREFIX + el.dataset.save);
+          el.value = '';
+        });
+        safeRemoveItem(STATE_KEY);
+        progressState = { step: 0, lexicoMatched: [], datesMatched: [], tfChoices: {} };
+        initLexico();
+        initDates();
+        renderTF();
+        goToStep(0);
+        showToast('Progreso y respuestas borrados');
+      });
+
+      initLexico();
+      initDates();
+      renderTF();
+      renderGrammar();
+      bindAutoSave();
+      goToStep(currentStep, false);
+    });
+  </script>
+</body>
+</html>
