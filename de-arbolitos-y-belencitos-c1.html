@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De arbolitos y belencitos — Nieves Concostrina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --primary: #7f1d1d;
+      --primary-light: #fef2f2;
+      --primary-hover: #991b1b;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --gold: #b45309;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 60%, #991b1b 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.5rem 2.6rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-tools {
+      max-width: 960px;
+      margin: 0 auto 0.9rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tool-pill:hover { background: rgba(255, 255, 255, 0.25); }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #fecaca;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* Stepper Navigation */
+    .nav-bar {
+      max-width: 960px;
+      margin: -1.5rem auto 2rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .step-btn {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 0.8rem 0.35rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      text-align: center;
+    }
+
+    .step-btn:last-child { border-right: none; }
+
+    .step-btn span.num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .step-btn:hover { background: #fff5f5; color: var(--primary); }
+
+    .step-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .step-btn.active span.num { background: var(--primary); color: #ffffff; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+    .page { display: none; animation: fadeIn 0.28s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    h3 { font-size: 1.1rem; color: #0f172a; margin: 1.35rem 0 0.6rem; }
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.4rem; }
+
+    .question-block { margin-bottom: 1.5rem; }
+    .question-block label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #0f172a; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+    textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); background: #ffffff; }
+
+    /* Images Styling */
+    .profile-banner {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .author-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(127, 29, 29, 0.2);
+      flex-shrink: 0;
+    }
+
+    .section-hero-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      display: block;
+    }
+
+    .media-split {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .media-split img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .concept-box {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+
+    .concept-box label {
+      display: block;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Toggle / Collapsible */
+    details.toggle-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    details.toggle-box summary {
+      font-weight: 700;
+      color: #92400e;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    details.toggle-box summary::-webkit-details-marker { display: none; }
+    details.toggle-box summary::before {
+      content: '▸';
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+    details.toggle-box[open] summary::before { transform: rotate(90deg); }
+
+    .toggle-content {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed #fcd34d;
+      font-size: 0.93rem;
+    }
+
+    .toggle-content ul {
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .toggle-content li { margin-bottom: 0.45rem; }
+
+    /* Hint / Suggestion Toggle */
+    .hint-wrapper { margin-top: 0.55rem; }
+    .hint-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hint-btn:hover { background: #e2e8f0; }
+    .hint-box {
+      display: none;
+      margin-top: 0.5rem;
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.89rem;
+      color: #134e4a;
+    }
+    .hint-box.show { display: block; }
+
+    /* Video Player */
+    .video-sticky-card {
+      background: #1e1b18;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-fallback-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.7rem;
+      font-size: 0.83rem;
+      color: #d6d3d1;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .video-fallback-bar a { color: #fcd34d; text-decoration: none; font-weight: 600; }
+    .video-fallback-bar a:hover { text-decoration: underline; }
+
+    .time-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+      vertical-align: middle;
+    }
+
+    .time-btn:hover { background: #b45309; color: #ffffff; border-color: #b45309; }
+
+    /* MCQ & True/False/Not Given */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      background: #fafafa;
+    }
+
+    .quiz-q { font-weight: 600; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .mcq-options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .mcq-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.65rem 0.9rem;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover { border-color: var(--primary); background: #fff5f5; }
+    .mcq-opt input { margin-top: 0.25rem; accent-color: var(--primary); }
+
+    .mcq-opt.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .mcq-opt.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .tfn-buttons { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .tfn-btn {
+      padding: 0.48rem 1rem;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tfn-btn:hover { border-color: var(--primary); }
+    .tfn-btn.selected { background: #1e293b; border-color: #1e293b; color: #ffffff; }
+    .tfn-btn.res-correct { background: var(--success-border); border-color: var(--success-border); color: #ffffff; }
+    .tfn-btn.res-wrong { background: var(--error-border); border-color: var(--error-border); color: #ffffff; }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .quiz-feedback.bad { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); }
+
+    .check-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .score-pill {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    /* Click-to-Match with Distinct Pair Colors */
+    .match-container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .match-item {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .match-item:hover:not(:disabled) { border-color: var(--primary); background: #fff5f5; }
+
+    .match-item.selected {
+      border-color: #1e293b;
+      background: #e2e8f0;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px rgba(30, 41, 59, 0.2);
+    }
+
+    .match-item.matched { cursor: default; font-weight: 600; }
+
+    .match-left-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .match-context {
+      font-size: 0.82rem;
+      font-weight: 400;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    /* 7 colores distintos para las 7 parejas acertadas */
+    .pair-color-0 { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; }
+    .pair-color-1 { background: #dbeafe !important; border-color: #2563eb !important; color: #1e3a8a !important; }
+    .pair-color-2 { background: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
+    .pair-color-3 { background: #f3e8ff !important; border-color: #9333ea !important; color: #581c87 !important; }
+    .pair-color-4 { background: #ffe4e6 !important; border-color: #e11d48 !important; color: #881337 !important; }
+    .pair-color-5 { background: #ccfbf1 !important; border-color: #0d9488 !important; color: #134e4a !important; }
+    .pair-color-6 { background: #ffedd5 !important; border-color: #ea580c !important; color: #7c2d12 !important; }
+
+    .match-item.wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .match-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Diminutives Cards */
+    .dim-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .dim-quote {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Controls & Buttons */
+    .page-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-sm { padding: 0.38rem 0.8rem; font-size: 0.82rem; }
+
+    .export-box {
+      background: var(--primary-light);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .export-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 760px) {
+      .stepper { grid-template-columns: 1fr; }
+      .step-btn { flex-direction: row; justify-content: flex-start; padding: 0.65rem 1rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .match-container { grid-template-columns: 1fr; }
+      .media-split { grid-template-columns: 1fr; }
+      .card { padding: 1.35rem; }
+    }
+
+    @media print {
+      .nav-bar, .page-controls, .video-sticky-card, .export-box, .time-btn, .toast, .header-tools, .hint-btn {
+        display: none !important;
+      }
+      .page {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        margin-bottom: 1.5rem;
+      }
+      details.toggle-box { display: block !important; }
+      body { background: #ffffff; padding-bottom: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      textarea, input[type="text"] {
+        background: #ffffff;
+        border: 1px solid #94a3b8;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-tools">
+      <button type="button" class="tool-pill" id="btn-toggle-sound">🔊 Sonido: Activado</button>
+      <button type="button" class="tool-pill" id="btn-reset-top">🗑️ Borrar respuestas</button>
+    </div>
+    <div class="badge">Comprensión Auditiva, Léxico y Cultura · Nivel B2/C1</div>
+    <h1>De arbolitos y belencitos</h1>
+    <p>Historia desmitificadora, ironía y registro coloquial peninsular con Nieves Concostrina (<em>Acontece que no es poco</em>)</p>
+  </header>
+
+  <nav class="nav-bar" aria-label="Navegación de la unidad">
+    <div class="stepper">
+      <button type="button" class="step-btn active" data-step="0">
+        <span class="num">1</span> La autora
+      </button>
+      <button type="button" class="step-btn" data-step="1">
+        <span class="num">2</span> Programa
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="num">3</span> Inicio
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="num">4</span> Belenes
+      </button>
+      <button type="button" class="step-btn" data-step="4">
+        <span class="num">5</span> El árbol
+      </button>
+      <button type="button" class="step-btn" data-step="5">
+        <span class="num">6</span> Léxico
+      </button>
+      <button type="button" class="step-btn" data-step="6">
+        <span class="num">7</span> Debate
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PÁGINA 1: NIEVES CONCOSTRINA -->
+    <section class="page active" id="page-0">
+      <div class="card">
+        <div class="profile-banner">
+          <img
+            src="https://vegabajadigital.com/wp-content/uploads/2024/04/5f189993282e5-1.jpeg"
+            alt="Nieves Concostrina"
+            class="author-photo"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <h2>1. ¿Quién es Nieves Concostrina?</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Periodista, escritora y divulgadora histórica. Inició su carrera en prensa escrita y televisión, pero encontró su verdadero espacio en la radio pública.
+            </p>
+          </div>
+        </div>
+
+        <p style="font-weight: 600; margin-bottom: 0.5rem;">Define estas tres palabras que nos ayudan a entender el discurso de Nieves:</p>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <label for="def-1">1. Antimonárquica</label>
+            <textarea id="def-1" data-save="def-1" placeholder="Escribe tu definición..."></textarea>
+          </div>
+          <div class="concept-box">
+            <label for="def-2">2. Republicana</label>
+            <textarea id="def-2" data-save="def-2" placeholder="Escribe tu definición..."></textarea>
+          </div>
+          <div class="concept-box">
+            <label for="def-3">3. Laicista</label>
+            <textarea id="def-3" data-save="def-3" placeholder="Escribe tu definición..."></textarea>
+          </div>
+        </div>
+
+        <details class="toggle-box">
+          <summary>📌 Información extra y pregunta de reflexión</summary>
+          <div class="toggle-content">
+            <ul>
+              <li><strong>Antimonárquica y republicana declarada:</strong> No oculta su postura crítica hacia la monarquía española, especialmente hacia la dinastía de los Borbones (de hecho, ha publicado libros dedicados a desmontar su historia, como <em>Corona Nostra</em>). Esto explica sus comentarios mordaces sobre Carlos III, Alfonso XII o la «restauración delincuencial borbónica» en el vídeo.</li>
+              <li><strong>Laicista y muy crítica con la Iglesia Católica:</strong> Suele señalar las contradicciones históricas de la institución eclesiástica, a la que en el audio llama irónicamente <em>«la multinacional»</em>.</li>
+            </ul>
+            <div class="question-block" style="margin-bottom: 0;">
+              <label for="p1-q">Sabiendo que Nieves Concostrina es abiertamente republicana, laicista y trabaja en una radio progresista, ¿qué postura crees que va a adoptar cuando hable de las tradiciones navideñas católicas y de los reyes que las trajeron a España?</label>
+              <textarea id="p1-q" data-save="p1-q" placeholder="Escribe aquí tu hipótesis antes de escucharla..."></textarea>
+            </div>
+          </div>
+        </details>
+
+        <div class="page-controls">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-goto="1">Siguiente: Acontece que no es poco →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 2: ACONTECE QUE NO ES POCO + ANTES DE ESCUCHAR -->
+    <section class="page" id="page-1">
+      <div class="card">
+        <h2>2. Acontece que no es poco</h2>
+        <p class="subtitle">Contexto del programa radiofónico y preguntas previas antes de escuchar el podcast.</p>
+
+        <div class="media-split">
+          <img
+            src="https://cadenaser.com/resizer/v2/https%3A%2F%2Fsdmedia.playser.cadenaser.com%2Fplayser%2Fimage%2F20245%2F09%2F1715248507437_457.png?auth=0896d166c27c3f4eeed07f9b0b3daa2df1016ba25d9da229c3f94a3a5a841737&quality=70&width=540&height=540&smart=true"
+            alt="Logo Acontece que no es poco - Cadena SER"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <div class="question-block" style="margin-bottom: 0.9rem;">
+              <label for="p2-acontecer">¿Qué significa <em>acontecer</em>?</label>
+              <input type="text" id="p2-acontecer" data-save="p2-acontecer" placeholder="Escribe el significado del verbo acontecer..." />
+            </div>
+            <p style="font-size: 0.92rem;">
+              <strong>¿Qué es?</strong> Es una sección diaria (de lunes a jueves a las 19:00 h) dentro de <em>La Ventana</em>, el magacín vespertino de la <strong>Cadena SER</strong> (la emisora de radio generalista más escuchada de España, de línea editorial progresista), presentado por el periodista <strong>Carles Francino</strong> (quien dialoga con ella).
+            </p>
+          </div>
+        </div>
+
+        <div class="media-split">
+          <img
+            src="https://www.casasruralesdevicorto.com/wp-content/uploads/2021/08/amanece-que-no-es-poco.jpg"
+            alt="Cartel Amanece, que no es poco de José Luis Cuerda"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <p style="margin-bottom: 0.6rem; font-size: 0.93rem;">
+              <strong>El título:</strong> Es un juego de palabras con la famosa novela y película surrealista de culto española <em>Amanece, que no es poco</em> (1989), de José Luis Cuerda.
+            </p>
+            <p style="font-size: 0.9rem;">
+              🎧 <a href="https://cadenaser.com/podcast/cadena-ser/la-ventana/la-ventana-acontece-que-no-es-poco/1478/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600;">Aquí puedes encontrar los episodios en Cadena SER</a> (también están en tu plataforma de audio preferida).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.75rem; color: var(--primary);">Antes de escuchar el podcast</h3>
+
+        <div class="question-block">
+          <label for="p2-q1">1. ¿Consideras que las tradiciones son «puras» de una cultura o que son heredadas y/o reinterpretadas entre muchas culturas distintas?</label>
+          <textarea id="p2-q1" data-save="p2-q1" placeholder="Escribe tu reflexión..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="p2-q2">2. El título del podcast que vamos a escuchar es: <em>«De arbolitos y belencitos…»</em>. ¿Qué matiz encuentras en ese título?</label>
+          <textarea id="p2-q2" data-save="p2-q2" placeholder="Analiza el tono o matiz de los diminutivos..."></textarea>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="0">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="2">Siguiente: Primeras preguntas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3: PRIMERAS PREGUNTAS -->
+    <section class="page" id="page-2">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Acontece que no es poco | De arbolitos y belencitos…</strong>
+          <span style="font-size:0.82rem; color:#d6d3d1;">Pulsa cualquier botón dorado de tiempo para saltar al fragmento</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-2"
+            src="https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?rel=0"
+            title="Nieves Concostrina - De arbolitos y belencitos"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-label-2">Reproduciendo desde el inicio</span>
+          <a id="yt-link-2" href="https://www.youtube.com/watch?v=j_2mXyVPZTs" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo en local)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Primeras preguntas de comprensión</h2>
+        <p class="subtitle">Escucha el inicio del programa y responde a las siguientes preguntas.</p>
+
+        <img
+          src="https://media.gqitalia.it/photos/618b5dd1c7ecd27949555c16/16:9/w_1471,h_827,c_limit/black%20friday%20shutterstock.png"
+          alt="Black Friday y tradiciones importadas"
+          class="section-hero-img"
+          onerror="this.style.display='none'"
+        />
+
+        <div class="question-block">
+          <label for="p3-q1">
+            1. Según Nieves, ¿por qué se resiste la gente a aceptar que tradiciones como el Black Friday o Halloween son copiadas, mientras que acepta otras como San Valentín o la Lotería de Navidad?
+            <button type="button" class="time-btn" data-seek="138" data-label="02:18" data-target="2">▶ 02:18 – 03:28</button>
+          </label>
+          <textarea id="p3-q1" data-save="p3-q1" placeholder="Escribe tu respuesta..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="p3-q2">
+            2. ¿Qué eufemismos irónicos utiliza para referirse a la Iglesia Católica y al relato bíblico del nacimiento de Jesús?
+            <button type="button" class="time-btn" data-seek="269" data-label="04:29" data-target="2">▶ 04:29 – 04:43</button>
+          </label>
+          <textarea id="p3-q2" data-save="p3-q2" placeholder="Escribe tu respuesta..."></textarea>
+          <div class="hint-wrapper">
+            <button type="button" class="hint-btn" data-toggle-hint="hint-p3-2">💡 Ver sugerencia de respuesta</button>
+            <div class="hint-box" id="hint-p3-2">
+              Utiliza <strong>«la multinacional»</strong> <button type="button" class="time-btn" data-seek="283" data-label="04:43" data-target="2">▶ 04:43</button> para la Iglesia Católica, y <strong>«la performance del adulterio de María»</strong> <button type="button" class="time-btn" data-seek="269" data-label="04:29" data-target="2">▶ 04:29</button> para el relato bíblico del nacimiento.
+            </div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label for="p3-q3">
+            3. ¿Qué dos festividades romanas menciona como el verdadero origen cronológico del 25 de diciembre?
+            <button type="button" class="time-btn" data-seek="244" data-label="04:04" data-target="2">▶ 04:04 – 04:50</button>
+          </label>
+          <textarea id="p3-q3" data-save="p3-q3" placeholder="Escribe tu respuesta..."></textarea>
+          <div class="hint-wrapper">
+            <button type="button" class="hint-btn" data-toggle-hint="hint-p3-3">💡 Ver sugerencia de respuesta</button>
+            <div class="hint-box" id="hint-p3-3">
+              Las <strong>Saturnales</strong> y el <strong><em>Sol Invictus</em></strong> <button type="button" class="time-btn" data-seek="244" data-label="04:04" data-target="2">▶ 04:04</button>.
+            </div>
+          </div>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="1">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="3">Siguiente: Los belenes borbónicos →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 4: LOS BELENES BORBÓNICOS -->
+    <section class="page" id="page-3">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Acontece que no es poco | De arbolitos y belencitos…</strong>
+          <span style="font-size:0.82rem; color:#d6d3d1;">Escucha el fragmento y selecciona una opción en cada pregunta</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-3"
+            src="https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?start=319&rel=0"
+            title="Nieves Concostrina - Los belenes borbónicos"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-label-3">Fragmento inicial: 05:19</span>
+          <a id="yt-link-3" href="https://www.youtube.com/watch?v=j_2mXyVPZTs&t=319s" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo en local)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. Los belenes borbónicos y la leyenda de Stefania <button type="button" class="time-btn" data-seek="319" data-label="05:19" data-target="3">▶ 05:19 – 08:32</button></h2>
+        <p class="subtitle">Vas a escuchar un fragmento en el que Nieves Concostrina explica el origen del belén doméstico en España. Elige la opción correcta (<strong>a</strong>, <strong>b</strong> o <strong>c</strong>) para cada enunciado y pulsa <strong>Comprobar respuestas</strong> al terminar.</p>
+
+        <img
+          src="https://content-historia.nationalgeographic.com.es/medio/2021/12/13/imagen-de-un-belen-en-la-area-de-la-provenza-francia_d81e639a_800x533.jpeg"
+          alt="Belén tradicional"
+          class="section-hero-img"
+          onerror="this.style.display='none'"
+        />
+
+        <div id="mcq-container"></div>
+
+        <div class="check-bar">
+          <button type="button" class="btn btn-primary" id="btn-check-mcq">✓ Comprobar respuestas</button>
+          <span class="score-pill" id="mcq-score"></span>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="2">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="4">Siguiente: El primer árbol de Madrid →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 5: EL PRIMER ÁRBOL DE MADRID -->
+    <section class="page" id="page-4">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Acontece que no es poco | De arbolitos y belencitos…</strong>
+          <span style="font-size:0.82rem; color:#d6d3d1;">Escucha el fragmento y clasifica cada afirmación</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-4"
+            src="https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?start=572&rel=0"
+            title="Nieves Concostrina - El primer árbol de Madrid"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-label-4">Fragmento inicial: 09:32</span>
+          <a id="yt-link-4" href="https://www.youtube.com/watch?v=j_2mXyVPZTs&t=572s" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo en local)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5. El primer árbol de Navidad en Madrid <button type="button" class="time-btn" data-seek="572" data-label="09:32" data-target="4">▶ 09:32 – 14:07</button></h2>
+        <p class="subtitle">Indica si las siguientes afirmaciones son <strong>Verdaderas</strong>, <strong>Falsas</strong> o si <strong>No se dicen</strong> en el audio. Luego pulsa <strong>Comprobar respuestas</strong>.</p>
+
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi8AkKUwrpGJcUiUQPu6iXHm_r0UFuHJy6ARTGpMEw0Fm6uLB1wMgLAg7v&s=10"
+          alt="Primer árbol de Navidad en Madrid"
+          class="section-hero-img"
+          onerror="this.style.display='none'"
+        />
+
+        <div id="tfn-container"></div>
+
+        <div class="check-bar">
+          <button type="button" class="btn btn-primary" id="btn-check-tfn">✓ Comprobar respuestas</button>
+          <span class="score-pill" id="tfn-score"></span>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="3">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="5">Siguiente: Análisis léxico →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 6: ANÁLISIS LÉXICO Y DIMINUTIVOS -->
+    <section class="page" id="page-5">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Reproductor de apoyo: Léxico y matices expresivos</strong>
+          <span style="font-size:0.82rem; color:#d6d3d1;">Pulsa los botones de tiempo para escuchar cada expresión en contexto</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-5"
+            src="https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?rel=0"
+            title="Nieves Concostrina - Análisis léxico"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-label-5">Reproduciendo desde el inicio</span>
+          <a id="yt-link-5" href="https://www.youtube.com/watch?v=j_2mXyVPZTs" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo en local)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6. Análisis léxico</h2>
+        <p class="subtitle">Haz clic en una <strong>expresión del audio</strong> (con su contexto) en la columna izquierda y después en su <strong>equivalente en registro neutro</strong> en la columna derecha. Cada pareja acertada quedará marcada con un color diferente.</p>
+
+        <div class="match-container" id="lexico-board">
+          <div class="match-col" id="lexico-left"></div>
+          <div class="match-col" id="lexico-right"></div>
+        </div>
+
+        <div class="match-status">
+          <span id="lexico-counter">Parejas completadas: 0 / 7</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-lexico">Mezclar de nuevo</button>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Uso de diminutivos y superlativos para dar matices</h3>
+        <p class="subtitle">Escribe tus ideas sobre el matiz expresivo que aporta cada sufijo en estos fragmentos del episodio y luego pulsa <strong>Comprobar respuestas</strong> para comparar con el análisis.</p>
+
+        <div class="dim-item">
+          <div class="dim-quote">
+            <span>1. «El cuentito popular de la Estefanía... un milagrito hizo que la piedra se convirtiera en bebé.»</span>
+            <button type="button" class="time-btn" data-seek="477" data-label="07:57" data-target="5">▶ 07:57 – 08:19</button>
+          </div>
+          <input type="text" data-save="dim-1" placeholder="¿Qué matiz aportan «cuentito» y «milagrito»?" />
+          <div class="hint-box dim-feedback" id="fb-dim-1">
+            <strong>Matiz:</strong> Escepticismo / burla (presenta la leyenda como algo ingenuo o inventado).
+          </div>
+        </div>
+
+        <div class="dim-item">
+          <div class="dim-quote">
+            <span>2. «Para hacerse idea del tamaño del casoplón de los señores marqueses...»</span>
+            <button type="button" class="time-btn" data-seek="621" data-label="10:21" data-target="5">▶ 10:21</button>
+          </div>
+          <input type="text" data-save="dim-2" placeholder="¿Qué matiz aporta el aumentativo «casoplón»?" />
+          <div class="hint-box dim-feedback" id="fb-dim-2">
+            <strong>Matiz:</strong> Magnitud + crítica social (enfatiza la ostentación desmedida de la aristocracia).
+          </div>
+        </div>
+
+        <div class="dim-item">
+          <div class="dim-quote">
+            <span>3. «Se ponía ella el gorrito del lado derecho y todas detrás...»</span>
+            <button type="button" class="time-btn" data-seek="752" data-label="12:32" data-target="5">▶ 12:32</button>
+          </div>
+          <input type="text" data-save="dim-3" placeholder="¿Qué matiz aporta «gorrito» en esta escena?" />
+          <div class="hint-box dim-feedback" id="fb-dim-3">
+            <strong>Matiz:</strong> Frivolidad / ridiculización (subraya lo superficial de las modas de la corte).
+          </div>
+        </div>
+
+        <div class="dim-item">
+          <div class="dim-quote">
+            <span>4. «Diseñar vestiditos, colocarlo todo... como eran reyes no tenían mucho que hacer.»</span>
+            <button type="button" class="time-btn" data-seek="419" data-label="06:59" data-target="5">▶ 06:59</button>
+          </div>
+          <input type="text" data-save="dim-4" placeholder="¿Qué matiz aporta «vestiditos»?" />
+          <div class="hint-box dim-feedback" id="fb-dim-4">
+            <strong>Matiz:</strong> Infantilización (retrata a los monarcas como personas ociosas jugando con muñecos).
+          </div>
+        </div>
+
+        <div class="check-bar">
+          <button type="button" class="btn btn-accent" id="btn-check-dim">✓ Comprobar respuestas de diminutivos</button>
+          <span></span>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="4">← Anterior</button>
+          <button type="button" class="btn btn-primary" data-goto="6">Siguiente: Debate final y entrega →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 7: DEBATE FINAL Y ENTREGA -->
+    <section class="page" id="page-6">
+      <div class="video-sticky-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.95rem;">🎬 Reproductor de referencia para el cierre</strong>
+          <span style="font-size:0.82rem; color:#d6d3d1;">Pulsa los botones de tiempo para revisar las citas del debate</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-iframe-6"
+            src="https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?start=220&rel=0"
+            title="Nieves Concostrina - Debate final"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="video-label-6">Fragmento sugerido: 03:40</span>
+          <a id="yt-link-6" href="https://www.youtube.com/watch?v=j_2mXyVPZTs&t=220s" target="_blank" rel="noopener noreferrer">
+            ↗ Abrir este momento en YouTube (si abriste el archivo en local)
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>7. Debate y reflexión final</h2>
+        <p class="subtitle">Integra las ideas históricas y lingüísticas del episodio en tu propia valoración crítica.</p>
+
+        <div class="question-block">
+          <label for="p7-q1">
+            1. <strong>Sincretismo vs. Apropiación:</strong> Nieves sostiene que <em>«todo es una copia, todo es de todos y nada es de nadie»</em> <button type="button" class="time-btn" data-seek="220" data-label="03:40" data-target="6">▶ 03:40</button>. ¿Dónde trazas tú la línea entre el enriquecimiento cultural natural y la pérdida de identidad local frente a la globalización de las fiestas?
+          </label>
+          <textarea id="p7-q1" data-save="p7-q1" placeholder="Argumenta tu postura..."></textarea>
+        </div>
+
+        <div class="question-block">
+          <label for="p7-q2">
+            2. <strong>El estilo divulgativo:</strong> ¿Qué opinas del recurso al humor irreverente y al lenguaje coloquial (como llamar «cayetanos» a los aristócratas del siglo XIX <button type="button" class="time-btn" data-seek="628" data-label="10:28" data-target="6">▶ 10:28</button>) para divulgar historia? ¿Ayuda a conectar con el público o distorsiona el rigor histórico?
+          </label>
+          <textarea id="p7-q2" data-save="p7-q2" placeholder="Escribe tu valoración..."></textarea>
+        </div>
+
+        <div class="export-box">
+          <h3 style="margin-top:0; color:var(--primary);">📋 Finalizar, guardar o reiniciar la actividad</h3>
+          <p style="font-size:0.92rem; color:var(--text);">
+            Todas tus respuestas se guardan automáticamente en este navegador. Puedes copiar un resumen ordenado para enviarlo al profesor, guardar toda la unidad en PDF o borrar los datos para reutilizarla con otro alumno.
+          </p>
+          <div class="export-actions">
+            <button type="button" class="btn btn-primary" id="btn-copy-all">📋 Copiar todas mis respuestas</button>
+            <button type="button" class="btn btn-accent" id="btn-print-all">🖨️ Imprimir / Guardar en PDF</button>
+            <button type="button" class="btn btn-secondary" id="btn-clear-all">🗑️ Borrar respuestas</button>
+          </div>
+        </div>
+
+        <div class="page-controls">
+          <button type="button" class="btn btn-secondary" data-goto="5">← Anterior</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_PREFIX = 'arbolitos_belencitos_nc_v2_';
+      const STATE_KEY = STORAGE_PREFIX + 'state';
+      const memoryStorage = {};
+
+      function safeGetItem(key) {
+        try { return window.localStorage.getItem(key); }
+        catch (e) { return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null; }
+      }
+
+      function safeSetItem(key, val) {
+        memoryStorage[key] = val;
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function safeRemoveItem(key) {
+        delete memoryStorage[key];
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      /* =========================================
+         1. EFECTOS DE SONIDO (WEB AUDIO API)
+         ========================================= */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      }
+
+      const soundBtn = document.getElementById('btn-toggle-sound');
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '🔊 Sonido: Activado' : '🔇 Sonido: Silenciado';
+        if (soundEnabled) playSound('correct');
+      });
+
+      /* =========================================
+         2. ESTADO Y NAVEGACIÓN POR PÁGINAS
+         ========================================= */
+      function defaultState() {
+        return {
+          step: 0,
+          mcqAnswers: {},
+          mcqChecked: false,
+          tfnAnswers: {},
+          tfnChecked: false,
+          lexicoMatched: [],
+          lexicoColors: {},
+          dimChecked: false
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = safeGetItem(STATE_KEY);
+          return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        safeSetItem(STATE_KEY, JSON.stringify(appState));
+      }
+
+      let appState = loadState();
+      let currentStep = Number(appState.step) || 0;
+
+      function goToStep(stepIndex, smooth = true) {
+        const idxNum = Number(stepIndex);
+        currentStep = idxNum;
+        appState.step = idxNum;
+        saveState();
+
+        document.querySelectorAll('.page').forEach((page, idx) => {
+          page.classList.toggle('active', idx === idxNum);
+        });
+        document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === idxNum);
+        });
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      }
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(btn.dataset.step));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(btn.dataset.goto));
+      });
+
+      /* =========================================
+         3. REPRODUCTORES INDEPENDIENTES POR PESTAÑA
+         ========================================= */
+      function formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function seekVideo(seconds, customLabel, targetIdx) {
+        const sec = Number(seconds);
+        const target = String(targetIdx);
+        const label = customLabel || formatSeconds(sec);
+
+        if (currentStep !== Number(target)) {
+          goToStep(Number(target));
+        }
+
+        const iframe = document.getElementById(`yt-iframe-${target}`);
+        const link = document.getElementById(`yt-link-${target}`);
+        const labelEl = document.getElementById(`video-label-${target}`);
+
+        if (iframe) {
+          iframe.src = `https://www.youtube-nocookie.com/embed/j_2mXyVPZTs?start=${sec}&autoplay=1&rel=0`;
+          iframe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        if (link) {
+          link.href = `https://www.youtube.com/watch?v=j_2mXyVPZTs&t=${sec}s`;
+        }
+        if (labelEl) {
+          labelEl.textContent = `Fragmento seleccionado: ${label}`;
+        }
+      }
+
+      document.querySelectorAll('[data-seek]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          seekVideo(btn.dataset.seek, btn.dataset.label, btn.dataset.target);
+        });
+      });
+
+      /* Toggles de sugerencias desplegables */
+      document.querySelectorAll('[data-toggle-hint]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const box = document.getElementById(btn.dataset.toggleHint);
+          if (box) box.classList.toggle('show');
+        });
+      });
+
+      /* =========================================
+         4. PÁGINA 4: OPCIÓN MÚLTIPLE (EXACTA DEL DOC)
+         ========================================= */
+      const mcqData = [
+        {
+          q: '1. Según la locutora, la costumbre de montar belenes en casas particulares surgió:',
+          options: [
+            'a) en la España medieval, como una actividad popular entre las familias humildes.',
+            'b) en el Nápoles del siglo XVIII, como una muestra de ostentación entre la nobleza.',
+            'c) en los palacios reales españoles, antes de extenderse al resto de Europa.'
+          ],
+          correct: 1,
+          timeSec: 325,
+          timeLabel: '05:25',
+          explanation: '«La moda de los belenes particulares en las casas viene del XVIII y viene del Nápoles borbónico [...] en las casas de los aristócratas [...] era motivo de rivalidad entre los nobles». (En las casas de los pobres «ni había sitio ni había ganas»).'
+        },
+        {
+          q: '2. ¿Qué ocurrió cuando Carlos III se trasladó a reinar a España?',
+          options: [
+            'a) Prohibió que los nobles españoles compitieran entre sí con sus belenes.',
+            'b) Abandonó la afición por falta de tiempo debido a las tareas de gobierno.',
+            'c) Importó cientos de figuras y provocó que la aristocracia imitara su costumbre.'
+          ],
+          correct: 2,
+          timeSec: 365,
+          timeLabel: '06:05',
+          explanation: 'Se trajo 600 piezas de Nápoles y «aquí se produjo el efecto al revés: los nobles empezaron a copiar a los reyes» (y como eran reyes, «pues no tenían mucho que hacer»).'
+        },
+        {
+          q: '3. Respecto al belén napolitano de Carlos III que se conserva actualmente, Nieves aclara que:',
+          options: [
+            'a) se expone íntegro cada Navidad en el Palacio Real de Madrid.',
+            'b) solo se muestran unas doscientas piezas y se desconoce el paradero de todas las demás.',
+            'c) la figura de la Stefania es la única pieza original que ha logrado salvarse.'
+          ],
+          correct: 1,
+          timeSec: 440,
+          timeLabel: '07:20',
+          explanation: 'Se expone con 200 piezas de las 600 originales y añade: «no sé si es que todas las 400 restantes se han perdido, no sé si se ha salvado una pieza muy tradicional [...] que es la figura de la Estefanía».'
+        },
+        {
+          q: '4. En la tradición popular napolitana, el personaje de la Stefania se caracteriza por:',
+          options: [
+            'a) haber fingido su maternidad para poder acercarse al nacimiento.',
+            'b) ser la encargada de vestir y diseñar las figuras del pesebre real.',
+            'c) compartir el mismo origen histórico que el caganer de los belenes catalanes.'
+          ],
+          correct: 0,
+          timeSec: 477,
+          timeLabel: '07:57',
+          explanation: 'Como le prohibieron acercarse por ser soltera, envolvió una piedra en un trapo «para fingir que era madre». (Solo la compara con el caganer como figura imprescindible, no por su origen).'
+        },
+        {
+          q: '5. Con el comentario final «es que, hijo, los guionistas no conocían límites», la locutora expresa:',
+          options: [
+            'a) admiración por el rigor histórico de las leyendas cristianas primitivas.',
+            'b) ironía ante lo inverosímil del desenlace milagroso del relato popular.',
+            'c) crítica hacia los historiadores actuales que inventan datos sobre la Navidad.'
+          ],
+          correct: 1,
+          timeSec: 500,
+          timeLabel: '08:20',
+          explanation: 'Reacciona con sarcasmo tras contar que la piedra se convirtió milagrosamente en un bebé llamado Stefano, el primer mártir cristiano.'
+        }
+      ];
+
+      function renderMCQ() {
+        const container = document.getElementById('mcq-container');
+        container.innerHTML = '';
+
+        mcqData.forEach((item, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'quiz-item';
+
+          const qTitle = document.createElement('div');
+          qTitle.className = 'quiz-q';
+          qTitle.textContent = item.q;
+          card.appendChild(qTitle);
+
+          const optList = document.createElement('div');
+          optList.className = 'mcq-options';
+
+          item.options.forEach((optText, oIdx) => {
+            const label = document.createElement('label');
+            label.className = 'mcq-opt';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `mcq-${qIdx}`;
+            radio.value = oIdx;
+
+            if (appState.mcqAnswers[qIdx] === oIdx) {
+              radio.checked = true;
+            }
+
+            radio.addEventListener('change', () => {
+              appState.mcqAnswers[qIdx] = oIdx;
+              saveState();
+            });
+
+            if (appState.mcqChecked) {
+              if (oIdx === item.correct) {
+                label.classList.add('opt-correct');
+              } else if (appState.mcqAnswers[qIdx] === oIdx) {
+                label.classList.add('opt-wrong');
+              }
+            }
+
+            const span = document.createElement('span');
+            span.textContent = optText;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            optList.appendChild(label);
+          });
+
+          card.appendChild(optList);
+
+          const fb = document.createElement('div');
+          fb.className = 'quiz-feedback';
+          if (appState.mcqChecked) {
+            const isOk = appState.mcqAnswers[qIdx] === item.correct;
+            fb.classList.add('show', isOk ? 'ok' : 'bad');
+            fb.innerHTML = `${isOk ? '✓ <strong>Correcto:</strong>' : '✕ <strong>Incorrecto:</strong>'} ${item.explanation} `;
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.className = 'time-btn';
+            tBtn.style.marginLeft = '6px';
+            tBtn.textContent = `▶ ${item.timeLabel}`;
+            tBtn.addEventListener('click', () => seekVideo(item.timeSec, item.timeLabel, 3));
+            fb.appendChild(tBtn);
+          }
+
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+
+        updateMCQScore();
+      }
+
+      function updateMCQScore() {
+        const scoreEl = document.getElementById('mcq-score');
+        if (!appState.mcqChecked) {
+          scoreEl.textContent = '';
+          return;
+        }
+        let hits = 0;
+        mcqData.forEach((item, idx) => {
+          if (appState.mcqAnswers[idx] === item.correct) hits++;
+        });
+        scoreEl.textContent = `Resultado: ${hits} / ${mcqData.length} aciertos`;
+      }
+
+      document.getElementById('btn-check-mcq').addEventListener('click', () => {
+        appState.mcqChecked = true;
+        saveState();
+        renderMCQ();
+
+        let hits = 0;
+        mcqData.forEach((item, idx) => {
+          if (appState.mcqAnswers[idx] === item.correct) hits++;
+        });
+        playSound(hits >= 3 ? 'correct' : 'wrong');
+      });
+
+      /* =========================================
+         5. PÁGINA 5: VERDADERO / FALSO / NO SE DICE
+         ========================================= */
+      const tfnData = [
+        {
+          statement: '1. El primer árbol de Navidad de España se instaló en el edificio del Banco de España.',
+          answer: 'Falso',
+          timeSec: 606,
+          timeLabel: '10:06',
+          explanation: '<strong>Falso:</strong> Se instaló en el antiguo Palacio de los Marqueses de Alcañices, en el solar donde hoy está el Banco de España.'
+        },
+        {
+          statement: '2. Pepe Osorio, Duque de Sesto, perdió gran parte de su fortuna financiando la restauración de la monarquía borbónica con Alfonso XII.',
+          answer: 'Verdadero',
+          timeSec: 695,
+          timeLabel: '11:35',
+          explanation: '<strong>Verdadero:</strong> Arruinado y con deudas, tuvo que vender su palacio (11:35 – 11:52).'
+        },
+        {
+          statement: '3. Sofía Troubetzkoy era una princesa rusa legítima de la familia del zar.',
+          answer: 'Falso',
+          timeSec: 728,
+          timeLabel: '12:08',
+          explanation: '<strong>Falso:</strong> Nieves la define como una noble rusa que decía ser hija «de estrangis» del zar y se puso el título de princesa para darse importancia.'
+        },
+        {
+          statement: '4. La Iglesia Católica aceptó el árbol de Navidad desde el principio porque simbolizaba la vida eterna.',
+          answer: 'Falso',
+          timeSec: 795,
+          timeLabel: '13:15',
+          explanation: '<strong>Falso:</strong> Inicialmente lo condenó por proceder de cultos paganos babilonios y celtas, antes de apropiárselo (13:15 – 13:58).'
+        }
+      ];
+
+      function renderTFN() {
+        const container = document.getElementById('tfn-container');
+        container.innerHTML = '';
+        const choices = ['Verdadero', 'Falso', 'No se dice'];
+
+        tfnData.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'quiz-item';
+
+          const stmt = document.createElement('div');
+          stmt.className = 'quiz-q';
+          stmt.textContent = item.statement;
+          card.appendChild(stmt);
+
+          const btnRow = document.createElement('div');
+          btnRow.className = 'tfn-buttons';
+
+          choices.forEach((choiceLabel) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tfn-btn';
+            btn.textContent = choiceLabel;
+
+            const userChoice = appState.tfnAnswers[idx];
+
+            if (!appState.tfnChecked) {
+              if (userChoice === choiceLabel) btn.classList.add('selected');
+            } else {
+              if (choiceLabel === item.answer) {
+                btn.classList.add('res-correct');
+              } else if (userChoice === choiceLabel) {
+                btn.classList.add('res-wrong');
+              }
+            }
+
+            btn.addEventListener('click', () => {
+              appState.tfnAnswers[idx] = choiceLabel;
+              if (appState.tfnChecked) {
+                appState.tfnChecked = false;
+              }
+              saveState();
+              renderTFN();
+            });
+
+            btnRow.appendChild(btn);
+          });
+
+          card.appendChild(btnRow);
+
+          const fb = document.createElement('div');
+          fb.className = 'quiz-feedback';
+          if (appState.tfnChecked) {
+            const isOk = appState.tfnAnswers[idx] === item.answer;
+            fb.classList.add('show', isOk ? 'ok' : 'bad');
+            fb.innerHTML = `${item.explanation} `;
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.className = 'time-btn';
+            tBtn.style.marginLeft = '6px';
+            tBtn.textContent = `▶ ${item.timeLabel}`;
+            tBtn.addEventListener('click', () => seekVideo(item.timeSec, item.timeLabel, 4));
+            fb.appendChild(tBtn);
+          }
+
+          card.appendChild(fb);
+          container.appendChild(card);
+        });
+
+        updateTFNScore();
+      }
+
+      function updateTFNScore() {
+        const scoreEl = document.getElementById('tfn-score');
+        if (!appState.tfnChecked) {
+          scoreEl.textContent = '';
+          return;
+        }
+        let hits = 0;
+        tfnData.forEach((item, idx) => {
+          if (appState.tfnAnswers[idx] === item.answer) hits++;
+        });
+        scoreEl.textContent = `Resultado: ${hits} / ${tfnData.length} aciertos`;
+      }
+
+      document.getElementById('btn-check-tfn').addEventListener('click', () => {
+        appState.tfnChecked = true;
+        saveState();
+        renderTFN();
+
+        let hits = 0;
+        tfnData.forEach((item, idx) => {
+          if (appState.tfnAnswers[idx] === item.answer) hits++;
+        });
+        playSound(hits >= 3 ? 'correct' : 'wrong');
+      });
+
+      /* =========================================
+         6. PÁGINA 6: LÉXICO (EXACTO DE TU TABLA)
+         ========================================= */
+      const lexicoPairs = [
+        {
+          id: 'l1',
+          term: '1. Venir a huevo',
+          context: '«Venía un poquito a huevo cerrar la semana así...»',
+          right: 'Ser muy oportuno / venir muy bien.',
+          timeSec: 81,
+          timeLabel: '01:21'
+        },
+        {
+          id: 'l2',
+          term: '2. Ser un peñazo',
+          context: '«Irte de fiesta o irte al peñazo de la misa...»',
+          right: 'Ser algo muy aburrido o tedioso.',
+          timeSec: 208,
+          timeLabel: '03:28'
+        },
+        {
+          id: 'l3',
+          term: '3. De pacotilla',
+          context: '«Una aristócrata de pacotilla...»',
+          right: 'De baja calidad, falsa o sin autenticidad.',
+          timeSec: 589,
+          timeLabel: '09:49'
+        },
+        {
+          id: 'l4',
+          term: '4. Ser un/a trepa',
+          context: '«Solo era una trepa que se inventó títulos...»',
+          right: 'Persona arribista que asciende socialmente sin escrúpulos.',
+          timeSec: 589,
+          timeLabel: '09:49'
+        },
+        {
+          id: 'l5',
+          term: '5. Hacerse el panoli',
+          context: '«En realidad se hizo un poquito el panoli...»',
+          right: 'Comportarse de forma ingenua o dejarse engañar.',
+          timeSec: 695,
+          timeLabel: '11:35'
+        },
+        {
+          id: 'l6',
+          term: '6. De estrangis',
+          context: '«Decía que era hija de estrangis del zar...»',
+          right: 'En secreto, de manera ilegítima o clandestina.',
+          timeSec: 728,
+          timeLabel: '12:08'
+        },
+        {
+          id: 'l7',
+          term: '7. Más antiguo que el hilo negro',
+          context: '«Es un culto más antiguo que el hilo negro...»',
+          right: 'Muy antiguo, sabido desde hace siglos.',
+          timeSec: 790,
+          timeLabel: '13:10'
+        }
+      ];
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function initLexico(reset = false) {
+        if (reset) {
+          appState.lexicoMatched = [];
+          appState.lexicoColors = {};
+          saveState();
+        }
+
+        const leftEl = document.getElementById('lexico-left');
+        const rightEl = document.getElementById('lexico-right');
+        const counterEl = document.getElementById('lexico-counter');
+
+        leftEl.innerHTML = '';
+        rightEl.innerHTML = '';
+
+        let selectedLeft = null;
+        let selectedRight = null;
+        const savedIds = new Set(appState.lexicoMatched || []);
+
+        const shuffledLeft = shuffleArray(lexicoPairs);
+        let shuffledRight = shuffleArray(lexicoPairs);
+
+        let attempts = 0;
+        while (shuffledRight.some((item, idx) => item.id === shuffledLeft[idx].id) && attempts < 15) {
+          shuffledRight = shuffleArray(lexicoPairs);
+          attempts++;
+        }
+
+        function updateCounter() {
+          counterEl.textContent = `Parejas completadas: ${savedIds.size} / ${lexicoPairs.length}`;
+        }
+
+        function appendTimeBadge(btn, pairData) {
+          const badge = document.createElement('button');
+          badge.type = 'button';
+          badge.className = 'time-btn';
+          badge.textContent = `▶ ${pairData.timeLabel}`;
+          badge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            seekVideo(pairData.timeSec, pairData.timeLabel, 5);
+          });
+          btn.appendChild(badge);
+        }
+
+        function checkPair() {
+          if (!selectedLeft || !selectedRight) return;
+
+          const leftId = selectedLeft.dataset.id;
+          const rightId = selectedRight.dataset.id;
+
+          if (leftId === rightId) {
+            playSound('correct');
+            const colorIdx = savedIds.size % 7;
+            const colorClass = `pair-color-${colorIdx}`;
+
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft.classList.add('matched', colorClass);
+            selectedRight.classList.add('matched', colorClass);
+            selectedLeft.disabled = true;
+            selectedRight.disabled = true;
+
+            const pairData = lexicoPairs.find(p => p.id === leftId);
+            appendTimeBadge(selectedRight, pairData);
+
+            savedIds.add(leftId);
+            appState.lexicoMatched = Array.from(savedIds);
+            appState.lexicoColors[leftId] = colorIdx;
+            saveState();
+
+            updateCounter();
+            selectedLeft = null;
+            selectedRight = null;
+          } else {
+            playSound('wrong');
+            const lBtn = selectedLeft;
+            const rBtn = selectedRight;
+            lBtn.classList.add('wrong');
+            rBtn.classList.add('wrong');
+            selectedLeft = null;
+            selectedRight = null;
+
+            setTimeout(() => {
+              lBtn.classList.remove('selected', 'wrong');
+              rBtn.classList.remove('selected', 'wrong');
+            }, 500);
+          }
+        }
+
+        shuffledLeft.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<div class="match-left-content"><strong>${item.term}</strong><span class="match-context">${item.context}</span></div>`;
+
+          if (savedIds.has(item.id)) {
+            const cIdx = appState.lexicoColors[item.id] ?? 0;
+            btn.classList.add('matched', `pair-color-${cIdx}`);
+            btn.disabled = true;
+          }
+
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            if (selectedLeft) selectedLeft.classList.remove('selected');
+            selectedLeft = btn;
+            btn.classList.add('selected');
+            checkPair();
+          });
+          leftEl.appendChild(btn);
+        });
+
+        shuffledRight.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<span>${item.right}</span>`;
+
+          if (savedIds.has(item.id)) {
+            const cIdx = appState.lexicoColors[item.id] ?? 0;
+            btn.classList.add('matched', `pair-color-${cIdx}`);
+            btn.disabled = true;
+            appendTimeBadge(btn, item);
+          }
+
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            if (selectedRight) selectedRight.classList.remove('selected');
+            selectedRight = btn;
+            btn.classList.add('selected');
+            checkPair();
+          });
+          rightEl.appendChild(btn);
+        });
+
+        updateCounter();
+      }
+
+      document.getElementById('btn-reset-lexico').addEventListener('click', () => initLexico(true));
+
+      /* Comprobar diminutivos */
+      function renderDimFeedback() {
+        document.querySelectorAll('.dim-feedback').forEach(box => {
+          box.classList.toggle('show', Boolean(appState.dimChecked));
+        });
+      }
+
+      document.getElementById('btn-check-dim').addEventListener('click', () => {
+        appState.dimChecked = true;
+        saveState();
+        renderDimFeedback();
+        playSound('correct');
+      });
+
+      /* =========================================
+         7. GUARDADO AUTOMÁTICO, EXPORTACIÓN Y RESET
+         ========================================= */
+      function bindAutoSave() {
+        document.querySelectorAll('[data-save]').forEach(el => {
+          const key = STORAGE_PREFIX + el.dataset.save;
+          const saved = safeGetItem(key);
+          if (saved !== null) el.value = saved;
+
+          el.addEventListener('input', () => {
+            safeSetItem(key, el.value);
+          });
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      }
+
+      document.getElementById('btn-copy-all').addEventListener('click', () => {
+        const lines = [
+          '=== RESPUESTAS: DE ARBOLITOS Y BELENCITOS (NIEVES CONCOSTRINA) ===\n',
+          '--- 1. LA AUTORA ---',
+          'Antimonárquica: ' + (document.getElementById('def-1').value.trim() || '(Sin responder)'),
+          'Republicana: ' + (document.getElementById('def-2').value.trim() || '(Sin responder)'),
+          'Laicista: ' + (document.getElementById('def-3').value.trim() || '(Sin responder)'),
+          'Hipótesis previa: ' + (document.getElementById('p1-q').value.trim() || '(Sin responder)'),
+          '\n--- 2. PROGRAMA Y CALENTAMIENTO ---',
+          'Significado de acontecer: ' + (document.getElementById('p2-acontecer').value.trim() || '(Sin responder)'),
+          'P1 (Tradiciones puras o heredadas): ' + (document.getElementById('p2-q1').value.trim() || '(Sin responder)'),
+          'P2 (Matiz del título): ' + (document.getElementById('p2-q2').value.trim() || '(Sin responder)'),
+          '\n--- 3. PRIMERAS PREGUNTAS ---',
+          'P1 (Black Friday / Halloween): ' + (document.getElementById('p3-q1').value.trim() || '(Sin responder)'),
+          'P2 (Eufemismos irónicos): ' + (document.getElementById('p3-q2').value.trim() || '(Sin responder)'),
+          'P3 (Festividades romanas): ' + (document.getElementById('p3-q3').value.trim() || '(Sin responder)'),
+          '\n--- 6. DIMINUTIVOS Y SUPERLATIVOS ---',
+          '1. Cuentito / milagrito: ' + (document.querySelector('[data-save="dim-1"]').value.trim() || '(Sin responder)'),
+          '2. Casoplón: ' + (document.querySelector('[data-save="dim-2"]').value.trim() || '(Sin responder)'),
+          '3. Gorrito: ' + (document.querySelector('[data-save="dim-3"]').value.trim() || '(Sin responder)'),
+          '4. Vestiditos: ' + (document.querySelector('[data-save="dim-4"]').value.trim() || '(Sin responder)'),
+          '\n--- 7. DEBATE FINAL ---',
+          'P1 (Sincretismo vs. Apropiación): ' + (document.getElementById('p7-q1').value.trim() || '(Sin responder)'),
+          'P2 (Estilo divulgativo): ' + (document.getElementById('p7-q2').value.trim() || '(Sin responder)')
+        ];
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join('\n')).then(() => {
+            showToast('✓ Todas tus respuestas se han copiado al portapapeles');
+          }).catch(() => {
+            showToast('Usa el botón Imprimir / Guardar en PDF');
+          });
+        } else {
+          showToast('Usa el botón Imprimir / Guardar en PDF');
+        }
+      });
+
+      function prepareAndPrint() {
+        document.querySelectorAll('textarea').forEach((ta) => {
+          ta.style.height = 'auto';
+          ta.style.height = (ta.scrollHeight + 8) + 'px';
+        });
+        window.print();
+      }
+
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('textarea').forEach((ta) => {
+          ta.style.height = 'auto';
+          ta.style.height = (ta.scrollHeight + 8) + 'px';
+        });
+      });
+
+      document.getElementById('btn-print-all').addEventListener('click', prepareAndPrint);
+
+      function handleResetAll() {
+        const confirmed = window.confirm('¿Estás seguro? Se borrarán todas las respuestas escritas, las selecciones de los cuestionarios y el progreso guardado para reiniciar la actividad desde cero.');
+        if (!confirmed) return;
+
+        document.querySelectorAll('[data-save]').forEach(el => {
+          safeRemoveItem(STORAGE_PREFIX + el.dataset.save);
+          el.value = '';
+        });
+
+        safeRemoveItem(STATE_KEY);
+        appState = defaultState();
+
+        renderMCQ();
+        renderTFN();
+        renderDimFeedback();
+        initLexico(true);
+        goToStep(0);
+        showToast('✓ Actividad reiniciada y respuestas borradas');
+      }
+
+      document.getElementById('btn-clear-all').addEventListener('click', handleResetAll);
+      document.getElementById('btn-reset-top').addEventListener('click', handleResetAll);
+
+      /* Inicialización */
+      renderMCQ();
+      renderTFN();
+      renderDimFeedback();
+      initLexico();
+      bindAutoSave();
+      goToStep(currentStep, false);
+    });
+  </script>
+</body>
+</html>
