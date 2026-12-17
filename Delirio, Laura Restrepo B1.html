@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delirio: Laura Restrepo — Unidad Didáctica Interactiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --surface: #ffffff;
+      --primary: #3b0764;
+      --primary-light: #f3e8ff;
+      --primary-hover: #581c87;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --od-bg: #dbeafe;
+      --od-border: #2563eb;
+      --od-text: #1e3a8a;
+      --oi-bg: #fee2e2;
+      --oi-border: #dc2626;
+      --oi-text: #991b1b;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #6b21a8 100%);
+      color: #ffffff;
+      padding: 1.8rem 1.5rem 2.8rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .header-tools {
+      max-width: 980px;
+      margin: 0 auto 0.9rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .tool-pill:hover { background: rgba(255, 255, 255, 0.25); }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: #e9d5ff;
+      max-width: 680px;
+      margin: 0 auto 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      margin-bottom: 0.35rem;
+    }
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #2dd4bf);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Stepper Navigation */
+    .nav-bar {
+      max-width: 980px;
+      margin: -1.6rem auto 2rem;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .step-btn {
+      background: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 0.85rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      text-align: center;
+    }
+    .step-btn:last-child { border-right: none; }
+    .step-btn span.num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    .step-btn:hover { background: #faf5ff; color: var(--primary); }
+    .step-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+    .step-btn.active span.num { background: var(--primary); color: #ffffff; }
+
+    main { max-width: 980px; margin: 0 auto; padding: 0 1rem; }
+
+    .page { display: none; animation: fadeIn 0.28s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    h3 { font-size: 1.1rem; color: #0f172a; margin: 1.5rem 0 0.6rem; }
+    .subtitle { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.25rem; }
+
+    .hero-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1.35rem;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .question-block { margin-bottom: 1.35rem; }
+    .question-block label { display: block; font-weight: 600; margin-bottom: 0.45rem; color: #0f172a; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    textarea:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); background: #ffffff; }
+
+    /* Brush Bar & Synopsis */
+    .brush-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .brush-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .brush-btn.od.active { background: var(--od-bg); border-color: var(--od-border); color: var(--od-text); }
+    .brush-btn.oi.active { background: var(--oi-bg); border-color: var(--oi-border); color: var(--oi-text); }
+    .brush-btn.erase.active { background: #e2e8f0; border-color: #475569; color: #0f172a; }
+
+    .synopsis-box {
+      background: #fffdf9;
+      border: 1.5px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      font-size: 1.05rem;
+      line-height: 2;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .syn-word {
+      display: inline-block;
+      padding: 0.05rem 0.25rem;
+      margin: 0 0.05rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.1s ease;
+    }
+    .syn-word:hover { background: #f1f5f9; }
+    .syn-word.mark-od { background: var(--od-bg); color: var(--od-text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--od-border); }
+    .syn-word.mark-oi { background: var(--oi-bg); color: var(--oi-text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--oi-border); }
+    .syn-word.wrong-flash { animation: shake 0.3s ease; outline: 2px solid var(--error-border); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Order list */
+    .order-list { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; }
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+    }
+    .order-item select {
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .order-item.ok { background: var(--success-bg); border-color: var(--success-border); }
+    .order-item.bad { background: var(--error-bg); border-color: var(--error-border); }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.92rem;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .section-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+    .ref-status { font-size: 0.8rem; font-weight: 600; margin-top: 0.3rem; display: block; }
+    .ref-status.ok { color: var(--success-text); }
+    .ref-status.bad { color: var(--error-text); }
+
+    /* Video Player */
+    .video-card {
+      background: #18181b;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+    .video-fallback-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      color: #d4d4d8;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .video-fallback-bar a { color: #e9d5ff; text-decoration: none; font-weight: 600; }
+    .video-fallback-bar a:hover { text-decoration: underline; }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0f172a;
+      max-height: 520px;
+    }
+    .carousel-slide img {
+      max-width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      color: #0f172a;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.45rem;
+    }
+    .carousel-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none; cursor: pointer;
+    }
+    .carousel-dot.active { background: #ffffff; transform: scale(1.2); }
+
+    /* Drag & Drop */
+    .dnd-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      min-height: 60px;
+    }
+    .dnd-chip {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid #c084fc;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: grab;
+      user-select: none;
+    }
+    .dnd-chip.selected-chip { outline: 2.5px solid var(--primary); background: #e9d5ff; }
+    .dnd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+    .dnd-target {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .dnd-dropzone {
+      min-height: 40px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 7px;
+      padding: 0.35rem 0.6rem;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .dnd-dropzone.over { background: var(--primary-light); border-color: var(--primary); }
+    .dnd-target.ok { border-color: var(--success-border); background: var(--success-bg); }
+    .dnd-target.bad { border-color: var(--error-border); background: var(--error-bg); }
+
+    /* Author Profile (Large Minibiography Image) & V/F */
+    .author-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .author-header h2 {
+      justify-content: center;
+    }
+    .author-photo {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+      margin: 1rem auto 0;
+    }
+
+    .vf-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+      background: #fafafa;
+    }
+    .vf-btns { display: flex; gap: 0.5rem; margin-top: 0.6rem; flex-wrap: wrap; }
+    .vf-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .vf-btn.res-ok { background: var(--success-border); border-color: var(--success-border); color: #ffffff; }
+    .vf-btn.res-bad { background: var(--error-border); border-color: var(--error-border); color: #ffffff; }
+    .vf-fb {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.88rem;
+    }
+    .vf-fb.show { display: block; }
+    .vf-fb.ok { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .vf-fb.bad { background: var(--error-bg); color: var(--error-text); border: 1px solid var(--error-border); }
+
+    /* Connectors Bank */
+    .connectors-panel {
+      background: var(--accent-light);
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .connector-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-top: 0.45rem;
+    }
+    .connector-label { font-size: 0.78rem; font-weight: 700; color: #115e59; margin-right: 0.25rem; }
+    .conn-chip {
+      background: #ffffff;
+      color: #0f766e;
+      border: 1px solid #5eead4;
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .conn-chip:hover { background: #0f766e; color: #ffffff; }
+
+    /* Word counter */
+    .word-counter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .wc-under { color: #b45309; }
+    .wc-ok { color: var(--success-text); }
+    .wc-over { color: var(--error-text); }
+
+    /* Buttons */
+    .btn {
+      padding: 0.68rem 1.3rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover:not(:disabled) { background: #115e59; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.82rem; }
+
+    .check-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .time-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 5px;
+      padding: 0.12rem 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .time-btn:hover { background: #b45309; color: #ffffff; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 300;
+    }
+
+    @media (max-width: 760px) {
+      .stepper { grid-template-columns: repeat(2, 1fr); }
+      .step-btn { border-bottom: 1px solid var(--border); }
+      .card { padding: 1.25rem; }
+      .data-table { font-size: 0.84rem; }
+    }
+
+    @media print {
+      .nav-bar, .header-tools, .video-card, .page-controls, .check-bar, .brush-bar, .connectors-panel, .carousel-btn, .carousel-dots, .toast, #confetti-canvas, .no-print {
+        display: none !important;
+      }
+      body { background: #ffffff; padding-bottom: 0; }
+      .page {
+        display: block !important;
+        opacity: 1 !important;
+        animation: none !important;
+        margin-bottom: 1.5rem;
+      }
+      body.print-single .page { display: none !important; }
+      body.print-single .page.print-target { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      textarea, input[type="text"] {
+        background: #ffffff;
+        border: 1px solid #94a3b8;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="header-tools">
+      <button type="button" class="tool-pill" id="btn-toggle-sound">🔊 Sonido: Activado</button>
+      <button type="button" class="tool-pill" id="btn-reset-top">🗑️ Borrar respuestas</button>
+    </div>
+    <div class="badge">Literatura, Gramática y Cultura · Nivel B2/C1</div>
+    <h1>Delirio: Laura Restrepo</h1>
+    <p>Pronombres de OD/OI, adaptación audiovisual en Netflix y comprensión literaria</p>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progreso de la unidad</span>
+        <span id="progress-text">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Navegación de la unidad">
+    <div class="stepper">
+      <button type="button" class="step-btn active" data-step="0"><span class="num">1</span> Sinopsis y OD/OI</button>
+      <button type="button" class="step-btn" data-step="1"><span class="num">2</span> Adaptación</button>
+      <button type="button" class="step-btn" data-step="2"><span class="num">3</span> La autora</button>
+      <button type="button" class="step-btn" data-step="3"><span class="num">4</span> Escritura final</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- PÁGINA 1 -->
+    <section class="page active" id="page-0">
+      <div class="card">
+        <img
+          src="https://hablemos-escritoras-as.s3.us-west-1.amazonaws.com/ufrtpul3515wvzzwv08d1erwnlti"
+          alt="Delirio de Laura Restrepo"
+          class="hero-img"
+          onerror="this.style.display='none'"
+        />
+
+        <h2>1. ¿Qué significa <em>Delirio</em>?</h2>
+        <p class="subtitle">
+          Busca en el <a href="https://dle.rae.es/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">diccionario de la Real Academia Española (RAE)</a> la definición de <strong>delirio</strong>. Puedes hacer clic en otras palabras dentro de la definición para ir a nuevas entradas y comprender mejor el concepto. Copia y pega las definiciones que consultaste:
+        </p>
+
+        <div class="question-block">
+          <textarea id="p1-rae" data-save="p1-rae" placeholder="Pega aquí las definiciones que buscaste en el diccionario de la RAE..."></textarea>
+        </div>
+
+        <h3>2. Sinopsis interactiva: Pronombres de OD y OI (Modo brocha)</h3>
+        <p class="subtitle">
+          Elige una brocha (<strong>Azul = OD</strong> o <strong>Rojo = OI</strong>) y haz clic en los pronombres correspondientes dentro de la sinopsis. En los verbos con pronombre al final (enclíticos), haz clic en la <strong>palabra completa</strong>.
+        </p>
+
+        <div class="brush-bar no-print">
+          <strong style="font-size:0.86rem; color:var(--text-muted);">Herramienta:</strong>
+          <button type="button" class="brush-btn od active" data-brush="od">🔵 Brocha OD (Azul)</button>
+          <button type="button" class="brush-btn oi" data-brush="oi">🔴 Brocha OI (Rojo)</button>
+          <button type="button" class="brush-btn erase" data-brush="erase">🧹 Borrador</button>
+          <span id="brush-score" style="margin-left:auto; font-size:0.86rem; font-weight:700; color:var(--primary);">Encontrados: 0 / 12</span>
+        </div>
+
+        <div class="synopsis-box" id="synopsis-container"></div>
+
+        <div class="check-bar no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-check-brush">✓ Comprobar pronombres</button>
+          <span id="brush-feedback" style="font-size:0.88rem; font-weight:600;"></span>
+        </div>
+
+        <h3>3. Ordena los acontecimientos de la trama</h3>
+        <p class="subtitle">Asigna un número del <strong>1 al 5</strong> según el orden en que ocurren los hechos en la sinopsis:</p>
+        <div class="order-list" id="order-list"></div>
+        <div class="check-bar no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-check-order">✓ Comprobar orden</button>
+          <span id="order-feedback" style="font-size:0.88rem; font-weight:600;"></span>
+        </div>
+
+        <h3>4. Escribe a qué o quién se refieren los pronombres</h3>
+        <p class="subtitle">Ten en cuenta que las respuestas están programadas; tu respuesta puede ser correcta aunque la página indique lo contrario si usaste otra formulación equivalente.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:38%;">Pronombre y contexto</th>
+              <th>A qué o quién se refiere</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="section-row"><td colspan="2">PRONOMBRES DE OBJETO DIRECTO (OD)</td></tr>
+            <tr>
+              <td><strong>lo</strong> (cosa o persona masc. sing.)<br /><em>un hombre desconocido <strong>lo</strong> llama</em></td>
+              <td><strong>→ Aguilar</strong> (ejemplo)</td>
+            </tr>
+            <tr>
+              <td><strong>la</strong> (cosa o persona fem. sing.)<br /><em>debe ir a recoger<strong>la</strong></em></td>
+              <td>
+                <input type="text" data-save="ref-la" id="ref-la" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-la"></span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>lo</strong> (frase o parte del discurso)<br /><em><strong>lo</strong> hace</em></td>
+              <td>
+                <input type="text" data-save="ref-lo2" id="ref-lo2" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-lo2"></span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>los</strong> (cosa o persona masc. plural)<br /><em>no va a parar hasta descubrir<strong>los</strong></em></td>
+              <td>
+                <input type="text" data-save="ref-los" id="ref-los" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-los"></span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>las</strong> (cosa o persona fem. plural)<br /><em>Aguilar <strong>las</strong> visita</em></td>
+              <td>
+                <input type="text" data-save="ref-las" id="ref-las" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-las"></span>
+              </td>
+            </tr>
+            <tr class="section-row"><td colspan="2">PRONOMBRES DE OBJETO INDIRECTO (OI)</td></tr>
+            <tr>
+              <td><strong>le</strong> (cosa o persona singular)<br /><em>no sabe qué <strong>le</strong> pasó</em></td>
+              <td>
+                <input type="text" data-save="ref-le" id="ref-le" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-le"></span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>les</strong> (cosa o persona plural)<br /><em><strong>les</strong> pregunta sobre el pasado de Agustina</em></td>
+              <td>
+                <input type="text" data-save="ref-les" id="ref-les" placeholder="→ ..." />
+                <span class="ref-status" id="st-ref-les"></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="check-bar no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-check-refs">✓ Comprobar referentes</button>
+          <span id="refs-score" style="font-size:0.88rem; font-weight:600; color:var(--primary);"></span>
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:1rem;">Fuente: <em>Aula Internacional B1</em>, p. 56.</p>
+
+        <div class="page-controls no-print">
+          <button type="button" class="btn btn-accent" data-print-page="0">🖨️ Extraer PDF de esta página</button>
+          <button type="button" class="btn btn-primary" data-goto="1">Siguiente: Adaptación →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 2 -->
+    <section class="page" id="page-1">
+      <div class="video-card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.94rem;">🎬 Delirio | Tráiler oficial | Netflix</strong>
+          <span style="font-size:0.8rem; color:#d4d4d8;">Observa el tráiler y responde las preguntas</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/v7IIK1R4vAQ?rel=0"
+            title="Delirio Tráiler oficial Netflix"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span>Adaptación audiovisual de Netflix</span>
+          <a href="https://www.youtube.com/watch?v=v7IIK1R4vAQ" target="_blank" rel="noopener noreferrer">↗ Abrir tráiler en YouTube</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Delirio y su adaptación cinematográfica</h2>
+
+        <div class="question-block">
+          <label for="p2-atencion">¿Qué llama tu atención de este tráiler?</label>
+          <textarea id="p2-atencion" data-save="p2-atencion" placeholder="Escribe tus impresiones..."></textarea>
+        </div>
+        <div class="question-block">
+          <label for="p2-esp">¿Qué te parece el español con el que hablan?</label>
+          <textarea id="p2-esp" data-save="p2-esp" placeholder="Describe qué te llamó la atención de su forma de hablar..."></textarea>
+        </div>
+        <div class="question-block">
+          <label for="p2-acento">¿De dónde crees que es este acento, esta variante del español?</label>
+          <input type="text" id="p2-acento" data-save="p2-acento" placeholder="Tu hipótesis sobre el país o región..." />
+        </div>
+
+        <h3>Carrusel de imágenes de la producción</h3>
+        <div class="carousel">
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide">
+              <img src="https://scontent.fblq4-1.fna.fbcdn.net/v/t51.82787-15/516247444_18517297045014481_4533544221618285506_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=YZZD3SWC2hYQ7kNvwH8Wz_R&_nc_oc=Adq5TflNTF7qzDP9_lj-Tj6-ojSNuMQDn3xQGS5D6-qiG3dtlu64tQ8xa61WNjnDka0&_nc_zt=23&_nc_ht=scontent.fblq4-1.fna&_nc_gid=MzjuwSLJGhT47UOSBgJl-A&_nc_ss=7b389&oh=00_AQXWRY_dPfacssw2ZQkJWYpzKNDRAmlOuMGmc-tzt1W30A&oe=6B29D397" alt="Delirio imagen 1" />
+            </div>
+            <div class="carousel-slide">
+              <img src="https://scontent.fblq4-1.fna.fbcdn.net/v/t51.82787-15/516890450_18517297063014481_2989565008273973847_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Gf3kLEggqwcQ7kNvwG3rw9A&_nc_oc=Adr6BHFBqL6t5ZWj5LnPQ4wXAvILRLa01-9CLY-ykXfya4OaO2AV32gX1jb140v33Nk&_nc_zt=23&_nc_ht=scontent.fblq4-1.fna&_nc_gid=VySPvqVA5ZKnJ82he2tTIA&_nc_ss=7b389&oh=00_AQVKUHWmwHm3xzN3gT6eujwFmoYbZH5Zv_PrGJsRS9nhvA&oe=6B29C2BA" alt="Delirio imagen 2" />
+            </div>
+            <div class="carousel-slide">
+              <img src="https://scontent.fblq4-1.fna.fbcdn.net/v/t51.82787-15/516588805_18517297072014481_2848754691790329360_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=t_L7YGJHigAQ7kNvwEH1neq&_nc_oc=AdrcehZLRgowr9guYiHBkS8sakmKm7Sy5aediEmISVjbh1lKpJsWg6CBipKDdD3LbSk&_nc_zt=23&_nc_ht=scontent.fblq4-1.fna&_nc_gid=FQCtYkeS-vjY6ZGm8YJGUQ&_nc_ss=7b389&oh=00_AQWVX6ynqGgxvh7JkSn6fAfjEidTIlV_OX-TUPXScm9ybw&oe=6B29D4D3" alt="Delirio imagen 3" />
+            </div>
+            <div class="carousel-slide">
+              <img src="https://scontent.fblq4-1.fna.fbcdn.net/v/t51.82787-15/516494793_18517297084014481_1885816894322935079_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=s8oyAbyjzGYQ7kNvwF0-c2Z&_nc_oc=AdqBwPcctgj7NoAdsZTc6v0YBtCcSbdQBMKz57qGP_61bfer9Eo8ZKA3Fgot-z2_0jQ&_nc_zt=23&_nc_ht=scontent.fblq4-1.fna&_nc_gid=_uYvvOLQudxvowrmzjjr9A&_nc_ss=7b389&oh=00_AQUjJuA8LArCKLnAq0y5l_zLLRZ8QX_Fj8QIpMeMBcPTVA&oe=6B29D997" alt="Delirio imagen 4" />
+            </div>
+          </div>
+          <button type="button" class="carousel-btn prev" id="car-prev" aria-label="Imagen anterior">‹</button>
+          <button type="button" class="carousel-btn next" id="car-next" aria-label="Siguiente imagen">›</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <h3>Vocabulario audiovisual (Arrastra y suelta o haz clic)</h3>
+        <p class="subtitle">Arrastra cada palabra a su definición correspondiente (en móvil o tableta puedes hacer clic en una palabra y luego en la casilla).</p>
+
+        <div class="dnd-pool no-print" id="dnd-pool"></div>
+        <div class="dnd-grid" id="dnd-targets"></div>
+
+        <div class="check-bar no-print">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-check-dnd">✓ Comprobar definiciones</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-dnd">Reiniciar tarjetas</button>
+          </div>
+          <span id="dnd-score" style="font-size:0.88rem; font-weight:600; color:var(--primary);"></span>
+        </div>
+
+        <h3>Preguntas extra</h3>
+        <div class="question-block">
+          <label for="p2-pais">¿En qué país se desarrolla la historia?</label>
+          <input type="text" id="p2-pais" data-save="p2-pais" placeholder="Escribe el país..." />
+        </div>
+        <div class="question-block">
+          <label for="p2-hipotesis">¿Acertaste en tu hipótesis del acento del español?</label>
+          <input type="text" id="p2-hipotesis" data-save="p2-hipotesis" placeholder="Sí / No, ¿por qué?" />
+        </div>
+
+        <div class="page-controls no-print">
+          <button type="button" class="btn btn-secondary" data-goto="0">← Anterior</button>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" data-print-page="1">🖨️ Extraer PDF de esta página</button>
+            <button type="button" class="btn btn-primary" data-goto="2">Siguiente: La autora →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 3 -->
+    <section class="page" id="page-2">
+      <div class="video-card no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.7rem; flex-wrap:wrap; gap:0.5rem;">
+          <strong style="font-size:0.94rem;">🎬 Entrevista a Laura Restrepo</strong>
+          <span style="font-size:0.8rem; color:#d4d4d8;">Pulsa los botones de tiempo al revisar el ejercicio de V/F</span>
+        </div>
+        <div class="video-wrapper">
+          <iframe
+            id="yt-author"
+            src="https://www.youtube-nocookie.com/embed/y9x_MIQCspY?rel=0"
+            title="Entrevista a Laura Restrepo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="video-fallback-bar">
+          <span id="author-video-label">Reproduciendo desde el inicio</span>
+          <a id="author-video-link" href="https://www.youtube.com/watch?v=y9x_MIQCspY" target="_blank" rel="noopener noreferrer">↗ Abrir entrevista en YouTube</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="author-header">
+          <h2>La autora: Laura Restrepo</h2>
+          <p class="subtitle" style="margin-bottom:0;">
+            Lee su minibiografía, escucha la entrevista y toma notas de los datos clave sobre su vida literaria y lecturas.
+          </p>
+          <img
+            src="https://scontent.fblq4-1.fna.fbcdn.net/v/t51.82787-15/517743433_18517297060014481_1183692069163558359_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=XqA6b3O0ptMQ7kNvwHYnPB9&_nc_oc=Adp0oOKoBIobZ_ijhrTrPZiRtqV3AUl3O2_gpoVXubkVd_pa6e-a9ot4MTfrrBWDbtU&_nc_zt=23&_nc_ht=scontent.fblq4-1.fna&_nc_gid=m8g0hIYwO5lUTd3St_bB3g&_nc_ss=7b389&oh=00_AQWKt-_zHUXjs48uMuDCdl8DrgKwYdwwJxYHNQYDhoUglg&oe=6B29DBE8"
+            alt="Minibiografía de Laura Restrepo"
+            class="author-photo"
+            onerror="this.style.display='none'"
+          />
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:42%;">Pregunta en pantalla</th>
+              <th>Datos clave que tienes que anotar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ¿Cuál es el primer libro que recuerda haber leído?</strong></td>
+              <td>
+                <input type="text" data-save="lr-1a" placeholder="Título(s)..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="lr-1b" placeholder="Personaje favorito..." />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. ¿A qué preferiría dedicarse en lugar de escribir?</strong></td>
+              <td>
+                <input type="text" data-save="lr-2a" placeholder="Profesión..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="lr-2b" placeholder="¿Cómo lo aplica en sus novelas?" />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. ¿Cuál es el libro que más ha regalado?</strong></td>
+              <td>
+                <input type="text" data-save="lr-3a" placeholder="Libro de siempre..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="lr-3b" placeholder="Último libro perfecto que regaló..." />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. ¿Qué escritor o escritora vivo admira?</strong></td>
+              <td>
+                <input type="text" data-save="lr-4a" placeholder="Nombre..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="lr-4b" placeholder="Por qué es una respuesta «ambigua»..." />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5. ¿Qué libro está leyendo?</strong></td>
+              <td>
+                <input type="text" data-save="lr-5a" placeholder="Tema / lugar / época..." />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Verdadero (V) o Falso (F)</h3>
+        <p class="subtitle">Lee las frases, escucha el video y decide si son verdaderas o falsas.</p>
+        <div id="vf-container"></div>
+
+        <h3>Ahora responde tú a las mismas preguntas</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:42%;">Tu experiencia como lector/a</th>
+              <th>Tus respuestas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. ¿Cuál es el primer libro que recuerdas haber leído?</strong></td>
+              <td>
+                <input type="text" data-save="tu-1a" placeholder="Título(s)..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="tu-1b" placeholder="Tu personaje favorito..." />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. ¿A qué preferirías dedicarte en lugar de estudiar o trabajar en lo tuyo?</strong></td>
+              <td>
+                <input type="text" data-save="tu-2a" placeholder="Profesión..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="tu-2b" placeholder="¿Cómo lo aplicarías en tu vida diaria?" />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>3. ¿Cuál es el libro que más has regalado?</strong></td>
+              <td>
+                <input type="text" data-save="tu-3a" placeholder="Libro de siempre..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="tu-3b" placeholder="Último libro perfecto que regalaste..." />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>4. ¿Qué escritor o escritora vivo admiras?</strong></td>
+              <td>
+                <input type="text" data-save="tu-4a" placeholder="Nombre..." style="margin-bottom:0.45rem;" />
+                <input type="text" data-save="tu-4b" placeholder="¿Por qué lo o la admiras?" />
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5. ¿Qué libro estás leyendo actualmente?</strong></td>
+              <td>
+                <input type="text" data-save="tu-5a" placeholder="Tema / lugar / época..." />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="page-controls no-print">
+          <button type="button" class="btn btn-secondary" data-goto="1">← Anterior</button>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" data-print-page="2">🖨️ Extraer PDF de esta página</button>
+            <button type="button" class="btn btn-primary" data-goto="3">Siguiente: Escritura final →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 4: ESCRITURA FINAL -->
+    <section class="page" id="page-3">
+      <div class="card">
+        <img
+          src="https://content-historia.nationalgeographic.com.es/medio/2024/11/11/libreria-lello-y-irmao-en-oporto-portugal_5bf3f39e_1348224425_241111113833_1280x853.webp"
+          alt="Librería Lello e Irmão en Oporto"
+          class="hero-img"
+          onerror="this.style.display='none'"
+        />
+
+        <h2>4. Escritura final: Tu libro recomendado</h2>
+        <p class="subtitle">
+          Habla de un libro —el que tú quieras— y cuéntanos de qué va tu historia elegida y quiénes son sus personajes. ¿Le han hecho una adaptación al cine? ¿Por qué deberíamos leer el libro o ver la película?
+        </p>
+
+        <div class="connectors-panel no-print">
+          <strong style="font-size:0.86rem; color:#0f766e;">💡 Banco de conectores (haz clic para insertarlos en tu texto):</strong>
+          <div class="connector-group">
+            <span class="connector-label">Introducir:</span>
+            <button type="button" class="conn-chip" data-conn="La historia gira en torno a ">La historia gira en torno a...</button>
+            <button type="button" class="conn-chip" data-conn="Está ambientada en ">Está ambientada en...</button>
+            <button type="button" class="conn-chip" data-conn="Su protagonista es ">Su protagonista es...</button>
+          </div>
+          <div class="connector-group">
+            <span class="connector-label">Contraste / opinión:</span>
+            <button type="button" class="conn-chip" data-conn="Sin embargo, ">Sin embargo,</button>
+            <button type="button" class="conn-chip" data-conn="A pesar de que ">A pesar de que...</button>
+            <button type="button" class="conn-chip" data-conn="Desde mi punto de vista, ">Desde mi punto de vista,</button>
+          </div>
+          <div class="connector-group">
+            <span class="connector-label">Recomendar:</span>
+            <button type="button" class="conn-chip" data-conn="Recomiendo leerla porque ">Recomiendo leerla porque...</button>
+            <button type="button" class="conn-chip" data-conn="En definitiva, ">En definitiva,</button>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <textarea
+            id="p4-essay"
+            data-save="p4-essay"
+            style="min-height: 210px;"
+            placeholder="Escribe aquí tu reseña (mínimo 100 palabras, máximo 200 palabras)..."
+          ></textarea>
+          <div class="word-counter-bar">
+            <span id="word-count-display" class="wc-under">Palabras: 0 / 100–200</span>
+            <span id="word-status-msg" class="wc-under">Te faltan 100 palabras para desbloquear el PDF.</span>
+          </div>
+        </div>
+
+        <div class="page-controls no-print">
+          <button type="button" class="btn btn-secondary" data-goto="2">← Anterior</button>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="btn-pdf-p4" disabled>🖨️ Extraer PDF de esta página</button>
+            <button type="button" class="btn btn-primary" id="btn-pdf-all" disabled>📄 Obtener PDF de todas las páginas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_PREFIX = 'delirio_laura_restrepo_v1_';
+      const STATE_KEY = STORAGE_PREFIX + 'state';
+      const memoryStorage = {};
+
+      function safeGet(k) {
+        try { return localStorage.getItem(k); }
+        catch (e) { return memoryStorage[k] || null; }
+      }
+      function safeSet(k, v) {
+        memoryStorage[k] = v;
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+      function safeRem(k) {
+        delete memoryStorage[k];
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
+
+      /* Audio API */
+      let soundEnabled = true;
+      let audioCtx = null;
+      function playSound(type) {
+        if (!soundEnabled) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(195, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      }
+
+      const soundBtn = document.getElementById('btn-toggle-sound');
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '🔊 Sonido: Activado' : '🔇 Sonido: Silenciado';
+        if (soundEnabled) playSound('correct');
+      });
+
+      /* Confetti */
+      function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#7c3aed', '#2563eb', '#10b981', '#f59e0b', '#ec4899'];
+        const pieces = Array.from({ length: 70 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 120,
+          r: 4 + Math.random() * 5,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2 + Math.random() * 3.5,
+          vx: (Math.random() - 0.5) * 2
+        }));
+        let frames = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            ctx.fillStyle = p.c;
+            ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+          });
+          frames++;
+          if (frames < 110) requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        draw();
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      /* State */
+      function defaultState() {
+        return {
+          step: 0,
+          brushMarks: {},
+          orderChoices: {},
+          dndPlaced: {},
+          vfAnswers: {},
+          brushPerfect: false,
+          orderPerfect: false,
+          dndPerfect: false
+        };
+      }
+      let appState = (() => {
+        try {
+          const r = safeGet(STATE_KEY);
+          return r ? Object.assign(defaultState(), JSON.parse(r)) : defaultState();
+        } catch (e) { return defaultState(); }
+      })();
+      function saveState() { safeSet(STATE_KEY, JSON.stringify(appState)); updateProgress(); }
+
+      /* Navigation */
+      function goToStep(idx, smooth = true) {
+        const n = Number(idx);
+        appState.step = n;
+        saveState();
+        document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === n));
+        document.querySelectorAll('.step-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      }
+      document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.step)));
+      document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => goToStep(b.dataset.goto)));
+
+      /* Progress Bar */
+      function updateProgress() {
+        let done = 0;
+        const total = 5;
+        if (appState.brushPerfect) done++;
+        if (appState.orderPerfect) done++;
+        if (appState.dndPerfect) done++;
+        if (Object.keys(appState.vfAnswers || {}).length >= 6) done++;
+        const words = countWords(document.getElementById('p4-essay').value);
+        if (words >= 100 && words <= 200) done++;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = pct + '%';
+      }
+
+      /* PAGE 1: Brush Synopsis */
+      const synopsisText = 'Aguilar regresa a su casa después de pasar unos días fuera, en un viaje de negocios. A su llegada, un hombre desconocido lo llama y le dice que su esposa, Agustina, está en una habitación de hotel y que debe ir a recogerla. Aguilar, sorprendido, lo hace: va a buscarla, pero la encuentra completamente enloquecida. Como Aguilar no sabe qué le pasó a su esposa en su ausencia y nadie se lo cuenta, decide comenzar a investigar el pasado de Agustina; para ello, contacta con la tía de esta y con personas que la conocieron en su infancia y su juventud. Aguilar las visita y les pregunta sobre el pasado de Agustina y de su familia. Parece que la vida de Agustina está llena de secretos y Aguilar no va a parar hasta descubrirlos.';
+
+      let currentBrush = 'od';
+
+      document.querySelectorAll('.brush-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.brush-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentBrush = btn.dataset.brush;
+        });
+      });
+
+      function renderSynopsis() {
+        const box = document.getElementById('synopsis-container');
+        box.innerHTML = '';
+        const tokens = synopsisText.split(' ');
+        tokens.forEach((tok, idx) => {
+          const uid = `${idx}`;
+          const span = document.createElement('span');
+          span.className = 'syn-word';
+          span.textContent = tok;
+          span.dataset.uid = uid;
+          const mark = appState.brushMarks[uid];
+          if (mark === 'od') span.classList.add('mark-od');
+          if (mark === 'oi') span.classList.add('mark-oi');
+          span.addEventListener('click', () => {
+            if (currentBrush === 'erase') {
+              delete appState.brushMarks[uid];
+              span.classList.remove('mark-od', 'mark-oi');
+            } else {
+              appState.brushMarks[uid] = currentBrush;
+              span.classList.remove('mark-od', 'mark-oi');
+              span.classList.add(currentBrush === 'od' ? 'mark-od' : 'mark-oi');
+            }
+            saveState();
+            updateBrushCounter();
+          });
+          box.appendChild(span);
+          box.appendChild(document.createTextNode(' '));
+        });
+        updateBrushCounter();
+      }
+
+      /* Exact answer map by token index */
+      const exactAnswers = (() => {
+        const tokens = synopsisText.split(' ');
+        const map = {};
+        tokens.forEach((tok, idx) => {
+          const c = tok.toLowerCase();
+          if (c === 'lo') map[idx] = 'od';
+          else if (c === 'le') map[idx] = 'oi';
+          else if (c === 'les') map[idx] = 'oi';
+          else if (c === 'las') map[idx] = 'od';
+          else if (c === 'recogerla.' || c === 'buscarla,' || c === 'descubrirlos.') map[idx] = 'od';
+          else if (c === 'la' && idx > 40) {
+            const next = (tokens[idx + 1] || '').toLowerCase();
+            if (next.startsWith('encuentra') || next.startsWith('conocieron')) map[idx] = 'od';
+          }
+        });
+        return map;
+      })();
+
+      function updateBrushCounter() {
+        const total = Object.keys(exactAnswers).length;
+        let correct = 0;
+        Object.keys(exactAnswers).forEach(idx => {
+          if (appState.brushMarks[idx] === exactAnswers[idx]) correct++;
+        });
+        document.getElementById('brush-score').textContent = `Aciertos: ${correct} / ${total}`;
+      }
+
+      document.getElementById('btn-check-brush').addEventListener('click', () => {
+        const total = Object.keys(exactAnswers).length;
+        let correct = 0;
+        let wrongMarks = 0;
+        document.querySelectorAll('.syn-word').forEach(sp => {
+          const id = sp.dataset.uid;
+          const marked = appState.brushMarks[id];
+          if (!marked) return;
+          if (exactAnswers[id] === marked) {
+            correct++;
+          } else {
+            wrongMarks++;
+            sp.classList.add('wrong-flash');
+            setTimeout(() => sp.classList.remove('wrong-flash'), 450);
+          }
+        });
+        const fb = document.getElementById('brush-feedback');
+        if (correct === total && wrongMarks === 0) {
+          fb.style.color = 'var(--success-text)';
+          fb.textContent = `¡Excelente! Encontraste los ${total} pronombres de OD y OI correctamente.`;
+          appState.brushPerfect = true;
+          saveState();
+          playSound('correct');
+          launchConfetti();
+        } else {
+          fb.style.color = 'var(--error-text)';
+          fb.textContent = `Llevas ${correct} de ${total} correctos${wrongMarks ? ` (y ${wrongMarks} marcado(s) que no corresponden)` : ''}. ¡Sigue intentando!`;
+          playSound('wrong');
+        }
+      });
+
+      /* Order events */
+      const orderEvents = [
+        { id: 'e3', text: 'Va a un hotel a recoger a su esposa.', ans: 3 },
+        { id: 'e5', text: 'Habla con la tía de su esposa y con otras personas sobre su pasado.', ans: 5 },
+        { id: 'e1', text: 'Aguilar se va de viaje de negocios.', ans: 1 },
+        { id: 'e4', text: 'Aguilar decide investigar el pasado de su esposa.', ans: 4 },
+        { id: 'e2', text: 'Recibe la llamada de un desconocido.', ans: 2 }
+      ];
+
+      function renderOrder() {
+        const el = document.getElementById('order-list');
+        el.innerHTML = '';
+        orderEvents.forEach(ev => {
+          const row = document.createElement('div');
+          row.className = 'order-item';
+          row.id = `row-${ev.id}`;
+          const sel = document.createElement('select');
+          sel.innerHTML = '<option value="">-</option>' + [1,2,3,4,5].map(n => `<option value="${n}">${n}</option>`).join('');
+          if (appState.orderChoices[ev.id]) sel.value = appState.orderChoices[ev.id];
+          sel.addEventListener('change', () => {
+            appState.orderChoices[ev.id] = Number(sel.value);
+            saveState();
+          });
+          const sp = document.createElement('span');
+          sp.textContent = ev.text;
+          row.appendChild(sel);
+          row.appendChild(sp);
+          el.appendChild(row);
+        });
+      }
+
+      document.getElementById('btn-check-order').addEventListener('click', () => {
+        let hits = 0;
+        orderEvents.forEach(ev => {
+          const row = document.getElementById(`row-${ev.id}`);
+          row.classList.remove('ok', 'bad');
+          if (Number(appState.orderChoices[ev.id]) === ev.ans) {
+            row.classList.add('ok');
+            hits++;
+          } else {
+            row.classList.add('bad');
+          }
+        });
+        const fb = document.getElementById('order-feedback');
+        if (hits === 5) {
+          fb.style.color = 'var(--success-text)';
+          fb.textContent = '✓ ¡Orden perfecto! (5 / 5)';
+          appState.orderPerfect = true;
+          saveState();
+          playSound('correct');
+        } else {
+          fb.style.color = 'var(--error-text)';
+          fb.textContent = `Has acertado ${hits} de 5. Revisa las marcadas en rojo.`;
+          playSound('wrong');
+        }
+      });
+
+      /* Referents check */
+      const refAnswers = {
+        'ref-la': ['su esposa', 'agustina', 'esposa'],
+        'ref-lo2': ['ir por su esposa', 'ir por agustina', 'eso', 'recogerla', 'ir a recogerla'],
+        'ref-los': ['los secretos', 'secretos', 'secretos de la vida de agustina'],
+        'ref-las': ['las personas', 'personas que la conocieron', 'personas que conocieron a agustina', 'personas'],
+        'ref-le': ['agustina', 'a agustina', 'su esposa', 'a su esposa'],
+        'ref-les': ['a las personas', 'las personas que conocieron a agustina', 'personas que la conocieron', 'personas']
+      };
+      document.getElementById('btn-check-refs').addEventListener('click', () => {
+        let hits = 0;
+        Object.keys(refAnswers).forEach(id => {
+          const val = (document.getElementById(id).value || '').toLowerCase().trim();
+          const st = document.getElementById(`st-${id}`);
+          const ok = val.length > 0 && refAnswers[id].some(k => val.includes(k));
+          if (ok) {
+            st.className = 'ref-status ok';
+            st.textContent = '✓ Coincide con la respuesta esperada.';
+            hits++;
+          } else {
+            st.className = 'ref-status bad';
+            st.textContent = `Sugerencia: ${refAnswers[id][0]}`;
+          }
+        });
+        document.getElementById('refs-score').textContent = `Coincidencias: ${hits} / 6`;
+        playSound(hits >= 4 ? 'correct' : 'wrong');
+      });
+
+      /* PAGE 2: Carousel */
+      const track = document.getElementById('carousel-track');
+      const dotsWrap = document.getElementById('carousel-dots');
+      const totalSlides = 4;
+      let slideIdx = 0;
+      for (let i = 0; i < totalSlides; i++) {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => { slideIdx = i; updateCarousel(); });
+        dotsWrap.appendChild(d);
+      }
+      function updateCarousel() {
+        track.style.transform = `translateX(-${slideIdx * 100}%)`;
+        dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+      }
+      document.getElementById('car-prev').addEventListener('click', () => { slideIdx = (slideIdx - 1 + totalSlides) % totalSlides; updateCarousel(); });
+      document.getElementById('car-next').addEventListener('click', () => { slideIdx = (slideIdx + 1) % totalSlides; updateCarousel(); });
+
+      /* Drag & Drop */
+      const dndData = [
+        { id: 'd1', word: 'Elenco', def: 'Conjunto total de actores y actrices que participan en una película o serie.' },
+        { id: 'd2', word: 'Reparto', def: 'Distribución de los diferentes personajes entre los actores del elenco.' },
+        { id: 'd3', word: 'Protagonistas', def: 'Personajes principales sobre los que gira la trama de la historia.' },
+        { id: 'd4', word: 'Directores', def: 'Personas encargadas de guiar el rodaje, a los actores y la visión artística.' },
+        { id: 'd5', word: 'Thriller', def: 'Género de suspenso, intriga y tensión psicológica.' },
+        { id: 'd6', word: 'Lanzamiento', def: 'Estreno o presentación pública oficial de una serie o película.' }
+      ];
+      let activeChipId = null;
+
+      function renderDnD() {
+        const pool = document.getElementById('dnd-pool');
+        const targets = document.getElementById('dnd-targets');
+        pool.innerHTML = '';
+        targets.innerHTML = '';
+        const placedIds = new Set(Object.values(appState.dndPlaced || {}));
+
+        dndData.filter(d => !placedIds.has(d.id)).forEach(item => {
+          const chip = document.createElement('div');
+          chip.className = 'dnd-chip';
+          chip.draggable = true;
+          chip.textContent = item.word;
+          chip.dataset.id = item.id;
+          chip.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', item.id));
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('.dnd-chip').forEach(c => c.classList.remove('selected-chip'));
+            activeChipId = item.id;
+            chip.classList.add('selected-chip');
+          });
+          pool.appendChild(chip);
+        });
+
+        dndData.forEach(item => {
+          const box = document.createElement('div');
+          box.className = 'dnd-target';
+          box.id = `dnd-box-${item.id}`;
+          const def = document.createElement('div');
+          def.style.fontSize = '0.88rem';
+          def.textContent = item.def;
+          const dz = document.createElement('div');
+          dz.className = 'dnd-dropzone';
+          dz.dataset.target = item.id;
+          const current = appState.dndPlaced[item.id];
+          if (current) {
+            const obj = dndData.find(x => x.id === current);
+            dz.innerHTML = `<strong style="color:var(--primary);">${obj ? obj.word : ''}</strong>`;
+          } else {
+            dz.textContent = 'Suelta o haz clic aquí...';
+          }
+          dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+          dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+          dz.addEventListener('drop', e => {
+            e.preventDefault();
+            dz.classList.remove('over');
+            const draggedId = e.dataTransfer.getData('text/plain');
+            if (draggedId) {
+              appState.dndPlaced[item.id] = draggedId;
+              saveState();
+              renderDnD();
+            }
+          });
+          dz.addEventListener('click', () => {
+            if (activeChipId) {
+              appState.dndPlaced[item.id] = activeChipId;
+              activeChipId = null;
+              saveState();
+              renderDnD();
+            } else if (appState.dndPlaced[item.id]) {
+              delete appState.dndPlaced[item.id];
+              saveState();
+              renderDnD();
+            }
+          });
+          box.appendChild(def);
+          box.appendChild(dz);
+          targets.appendChild(box);
+        });
+      }
+
+      document.getElementById('btn-check-dnd').addEventListener('click', () => {
+        let hits = 0;
+        dndData.forEach(item => {
+          const box = document.getElementById(`dnd-box-${item.id}`);
+          box.classList.remove('ok', 'bad');
+          if (appState.dndPlaced[item.id] === item.id) {
+            box.classList.add('ok');
+            hits++;
+          } else {
+            box.classList.add('bad');
+          }
+        });
+        document.getElementById('dnd-score').textContent = `Aciertos: ${hits} / ${dndData.length}`;
+        if (hits === dndData.length) {
+          appState.dndPerfect = true;
+          saveState();
+          playSound('correct');
+        } else {
+          playSound('wrong');
+        }
+      });
+
+      document.getElementById('btn-reset-dnd').addEventListener('click', () => {
+        appState.dndPlaced = {};
+        appState.dndPerfect = false;
+        saveState();
+        document.getElementById('dnd-score').textContent = '';
+        renderDnD();
+      });
+
+      /* PAGE 3: V/F */
+      const vfData = [
+        { q: '1. De niña, Laura Restrepo se imaginaba que era Helena y su personaje favorito era Paris.', ans: 'F', time: 44, label: '00:44', exp: 'Paris le parecía un vago; escogía a Héctor.' },
+        { q: '2. A Laura le habría gustado estudiar medicina, pero ahora cree que es demasiado tarde.', ans: 'V', time: 67, label: '01:07', exp: 'Dice que le fascina la medicina, pero que ya es muy tarde para estudios tan largos.' },
+        { q: '3. Cuando los personajes de sus novelas están muy enfermos, nunca pide ayuda a nadie.', ans: 'F', time: 92, label: '01:32', exp: 'Consulta a amigos médicos para saber cómo salvar a sus personajes.' },
+        { q: '4. El libro Fragmentos de un discurso amoroso lo regala desde hace mucho tiempo porque le parece muy divertido.', ans: 'V', time: 129, label: '02:09', exp: 'Lo regala desde siempre porque sabe que le gusta mucho a quien lo recibe.' },
+        { q: '5. Laura admira a José Saramago únicamente por su poesía y no por su postura ética o política.', ans: 'F', time: 190, label: '03:10', exp: 'Lo admira como persona, político, novelista, poeta, ensayista y por su voz ética.' },
+        { q: '6. El libro que está leyendo ahora trata sobre un manicomio de París en el siglo XIX.', ans: 'V', time: 240, label: '04:00', exp: 'Trata sobre la historia de un manicomio en París en el siglo XIX.' }
+      ];
+
+      function seekAuthorVideo(sec, label) {
+        const iframe = document.getElementById('yt-author');
+        iframe.src = `https://www.youtube-nocookie.com/embed/y9x_MIQCspY?start=${sec}&autoplay=1&rel=0`;
+        document.getElementById('author-video-label').textContent = `Fragmento: ${label}`;
+        document.getElementById('author-video-link').href = `https://www.youtube.com/watch?v=y9x_MIQCspY&t=${sec}s`;
+        iframe.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderVF() {
+        const el = document.getElementById('vf-container');
+        el.innerHTML = '';
+        vfData.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'vf-item';
+          const q = document.createElement('div');
+          q.style.fontWeight = '600';
+          q.textContent = item.q;
+          const btns = document.createElement('div');
+          btns.className = 'vf-btns';
+          ['V', 'F'].forEach(ch => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'vf-btn';
+            b.textContent = ch === 'V' ? 'Verdadero (V)' : 'Falso (F)';
+            const chosen = appState.vfAnswers[idx];
+            if (chosen === ch) b.classList.add(ch === item.ans ? 'res-ok' : 'res-bad');
+            b.addEventListener('click', () => {
+              appState.vfAnswers[idx] = ch;
+              saveState();
+              playSound(ch === item.ans ? 'correct' : 'wrong');
+              renderVF();
+            });
+            btns.appendChild(b);
+          });
+          card.appendChild(q);
+          card.appendChild(btns);
+          if (appState.vfAnswers[idx]) {
+            const fb = document.createElement('div');
+            const isOk = appState.vfAnswers[idx] === item.ans;
+            fb.className = `vf-fb show ${isOk ? 'ok' : 'bad'}`;
+            fb.innerHTML = `<strong>${isOk ? '✓ Correcto:' : '✕ Incorrecto:'}</strong> ${item.exp} `;
+            const tb = document.createElement('button');
+            tb.type = 'button';
+            tb.className = 'time-btn';
+            tb.textContent = `▶ ${item.label}`;
+            tb.addEventListener('click', () => seekAuthorVideo(item.time, item.label));
+            fb.appendChild(tb);
+            card.appendChild(fb);
+          }
+          el.appendChild(card);
+        });
+      }
+
+      /* PAGE 4: Word counter & connectors */
+      const essayEl = document.getElementById('p4-essay');
+      function countWords(str) {
+        const trimmed = (str || '').trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      }
+      function updateWordCounter() {
+        const n = countWords(essayEl.value);
+        const disp = document.getElementById('word-count-display');
+        const msg = document.getElementById('word-status-msg');
+        const b1 = document.getElementById('btn-pdf-p4');
+        const b2 = document.getElementById('btn-pdf-all');
+        disp.textContent = `Palabras: ${n} / 100–200`;
+        if (n < 100) {
+          disp.className = 'wc-under';
+          msg.className = 'wc-under';
+          msg.textContent = `Te faltan ${100 - n} palabras para desbloquear el PDF.`;
+          b1.disabled = true;
+          b2.disabled = true;
+        } else if (n <= 200) {
+          disp.className = 'wc-ok';
+          msg.className = 'wc-ok';
+          msg.textContent = '✓ ¡Longitud perfecta! Ya puedes descargar el PDF.';
+          b1.disabled = false;
+          b2.disabled = false;
+        } else {
+          disp.className = 'wc-over';
+          msg.className = 'wc-over';
+          msg.textContent = `⚠️ Te has pasado por ${n - 200} palabras del máximo recomendado (200).`;
+          b1.disabled = false;
+          b2.disabled = false;
+        }
+        updateProgress();
+      }
+      essayEl.addEventListener('input', updateWordCounter);
+
+      document.querySelectorAll('.conn-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          const text = ch.dataset.conn;
+          const start = essayEl.selectionStart || essayEl.value.length;
+          const end = essayEl.selectionEnd || essayEl.value.length;
+          essayEl.value = essayEl.value.slice(0, start) + text + essayEl.value.slice(end);
+          essayEl.focus();
+          safeSet(STORAGE_PREFIX + 'p4-essay', essayEl.value);
+          updateWordCounter();
+        });
+      });
+
+      /* Printing (single page vs all pages) */
+      function expandTextareas() {
+        document.querySelectorAll('textarea').forEach(ta => {
+          ta.style.height = 'auto';
+          ta.style.height = (ta.scrollHeight + 8) + 'px';
+        });
+      }
+      function printSinglePage(pageIdx) {
+        expandTextareas();
+        document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('print-target', i === Number(pageIdx)));
+        document.body.classList.add('print-single');
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove('print-single');
+          document.querySelectorAll('.page').forEach(p => p.classList.remove('print-target'));
+        }, 400);
+      }
+      document.querySelectorAll('[data-print-page]').forEach(btn => {
+        btn.addEventListener('click', () => printSinglePage(btn.dataset.printPage));
+      });
+      document.getElementById('btn-pdf-p4').addEventListener('click', () => printSinglePage(3));
+      document.getElementById('btn-pdf-all').addEventListener('click', () => {
+        expandTextareas();
+        document.body.classList.remove('print-single');
+        window.print();
+      });
+
+      /* Auto-save text inputs */
+      document.querySelectorAll('[data-save]').forEach(el => {
+        const key = STORAGE_PREFIX + el.dataset.save;
+        const saved = safeGet(key);
+        if (saved !== null) el.value = saved;
+        el.addEventListener('input', () => safeSet(key, el.value));
+      });
+
+      /* Reset All */
+      document.getElementById('btn-reset-top').addEventListener('click', () => {
+        if (!window.confirm('¿Estás seguro? Se borrarán todas las respuestas y el progreso guardado de esta unidad.')) return;
+        document.querySelectorAll('[data-save]').forEach(el => {
+          safeRem(STORAGE_PREFIX + el.dataset.save);
+          el.value = '';
+        });
+        safeRem(STATE_KEY);
+        appState = defaultState();
+        renderSynopsis();
+        renderOrder();
+        renderDnD();
+        renderVF();
+        updateWordCounter();
+        updateProgress();
+        document.getElementById('brush-feedback').textContent = '';
+        document.getElementById('order-feedback').textContent = '';
+        document.getElementById('dnd-score').textContent = '';
+        document.getElementById('refs-score').textContent = '';
+        goToStep(0);
+        showToast('✓ Respuestas borradas y unidad reiniciada');
+      });
+
+      /* Init */
+      renderSynopsis();
+      renderOrder();
+      renderDnD();
+      renderVF();
+      updateWordCounter();
+      updateProgress();
+      goToStep(appState.step || 0, false);
+    });
+  </script>
+</body>
+</html>
